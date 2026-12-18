@@ -34,10 +34,10 @@ export class Quad {
     this.altTarget = pos.y; this.msg = '';
   }
   arm(stickThrottle) {
-    if (this.crashed) { this.msg = 'Краш: нажми «Сброс»'; return; }
+    if (this.crashed) { this.msg = 'Crashed: press Reset'; return; }
     if (this.armed) { this.armed = false; this.msg = ''; return; }
-    if (this.voltage <= this.p.v_empty) { this.msg = 'Батарея разряжена'; return; }
-    if (this.mode !== 'ALT_HOLD' && stickThrottle > 0.08) { this.msg = 'Сначала опусти газ'; return; }
+    if (this.voltage <= this.p.v_empty) { this.msg = 'Battery empty'; return; }
+    if (this.mode !== 'ALT_HOLD' && stickThrottle > 0.08) { this.msg = 'Lower the throttle first'; return; }
     this.armed = true; this.altTarget = this.pos.y; this.msg = '';
   }
 
@@ -93,7 +93,7 @@ export class Quad {
     const cells = P.cells, vCellFull = P.v_full / cells, vCellEmpty = P.v_empty / cells;
     const ocv = cells * (vCellEmpty - 0.2 + (vCellFull - vCellEmpty + 0.2) * Math.pow(this.soc, 0.55));
     this.voltage = ocv - this.current * 0.012 * cells;
-    if (this.armed && ocv < P.v_empty) { this.armed = false; this.msg = 'Батарея: отсечка ' + P.v_empty.toFixed(1) + ' V'; }
+    if (this.armed && ocv < P.v_empty) { this.armed = false; this.msg = 'Battery cut-off ' + P.v_empty.toFixed(1) + ' V'; }
     // --- translation
     const acc = up.clone().multiplyScalar(thrust / P.mass_kg);
     acc.y -= G;
@@ -113,7 +113,7 @@ export class Quad {
     const r = 0.14;
     const impact = (n) => {
       const vn = -this.vel.dot(n);
-      if (vn > 3.0 && this.armed) { this.crash('Удар ' + vn.toFixed(1) + ' м/с'); }
+      if (vn > 3.0 && this.armed) { this.crash('Impact ' + vn.toFixed(1) + ' m/s'); }
       if (vn > 0) this.vel.addScaledVector(n, vn * 1.25);   // small bounce
     };
     const b = world.bounds;
@@ -142,7 +142,7 @@ export class Quad {
     this.landed = false;
     if (this.pos.y <= ground) {
       const vd = -this.vel.y;
-      if (vd > 3.5 && this.armed) this.crash('Жёсткая посадка ' + vd.toFixed(1) + ' м/с');
+      if (vd > 3.5 && this.armed) this.crash('Hard landing ' + vd.toFixed(1) + ' m/s');
       this.pos.y = ground; if (this.vel.y < 0) this.vel.y = 0;
       this.vel.x *= 0.85; this.vel.z *= 0.85;
       this.landed = true;
@@ -151,5 +151,5 @@ export class Quad {
     }
     this.groundY = ground;
   }
-  crash(why) { this.crashed = true; this.armed = false; this.msg = 'КРАШ: ' + why; }
+  crash(why) { this.crashed = true; this.armed = false; this.msg = 'CRASH: ' + why; }
 }

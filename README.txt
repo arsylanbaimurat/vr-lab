@@ -1,42 +1,39 @@
-VR Lab 0.0.01 — комната, мебель, роботы, электроника, сборка и полёт дрона
-=========================================================================
+VR Lab 0.0.01 - lab room, furniture, robots, electronics, drone assembly and flight
+===================================================================================
 
-ЗАПУСК
-1. Двойной клик по start.bat. Откроется окно PowerShell (это локальный сервер, не закрывай его)
-   и браузер со страницей http://localhost:8123/index.html.
-   Двойной клик по index.html НЕ работает: браузер не грузит модели с file://.
-2. На ноутбуке без очков: всё работает мышью и клавиатурой.
-3. В Quest: подключи очки через Quest Link / Air Link, открой ту же страницу в Chrome или Edge
-   на ноутбуке и нажми кнопку ENTER VR внизу.
-   Вариант без ноутбука (браузер самих очков) требует https-хостинга или adb reverse tcp:8123 tcp:8123.
+OPEN IT
+  Quest (no laptop): Quest Browser -> https://arsylanbaimurat.github.io/vr-lab/ -> ENTER VR.
+  After the first full load everything is cached and works offline. Use "Install app" in the
+  browser menu to add it to the headset's app library.
+  Laptop: open the same link in Chrome/Edge (mouse + keyboard), or via Quest Link.
 
-УПРАВЛЕНИЕ НА ПК
-  WASD ходьба (Shift быстрее), правая кнопка мыши + движение: обзор
-  Левый клик: по строке меню взять предмет, по полу/столу поставить, по предмету выбрать
-  Q / E или колесо: поворот предмета в руке, Del: удалить, Esc: отмена, Tab: скрыть меню
+PC CONTROLS
+  WASD walk (Shift faster), hold right mouse button + move: look
+  Left click: menu row = pick an item up, floor/table = place it, object = select it
+  Q / E or mouse wheel: rotate the carried item, Del: delete, Esc: cancel, Tab: hide menu
 
-УПРАВЛЕНИЕ В VR
-  Левый стик: ходьба, правый стик: поворот 30° (с предметом в руке: поворот предмета)
-  Правый курок: нажать кнопку / взять / поставить. Меню и карточка на левой руке, Y: скрыть меню
-  B: удалить выбранное (в полёте: сброс), A: ARM/DISARM в полёте
+VR CONTROLS
+  Left stick: walk, right stick: 30 deg snap turn (with an item in hand: rotate the item)
+  Right trigger: press buttons / pick up / place. Menu and spec card sit on the left hand, Y hides them
+  B: delete selected (in flight: reset), A: ARM/DISARM in flight, "Exit VR" button in the menu
 
-СБОРКА ДРОНА
-  Вкладка «Дрон» → «Верстак + рама». Бери детали из списка и подноси к раме:
-  зелёные точки показывают свободные места, призрак детали показывает, куда она встанет.
-  CCW-винты встают только на M1/M2, CW только на M3/M4 (как на настоящем V6).
-  Клик по детали на выбранной раме снимает её. Когда все 12 обязательных мест заняты, загорается «ВЗЛЁТ».
+DRONE ASSEMBLY
+  "Drone" tab -> "Bench + frame". Take parts from the list and bring them to the frame:
+  green dots show free slots, a ghost shows where the part will snap.
+  CCW props fit only M1/M2, CW props only M3/M4 (as on the real Source One V6).
+  Click a part on the selected frame to take it off. When all 12 required slots are filled, "TAKE OFF" lights up.
 
-ПОЛЁТ
-  Масса, тяга, ток и ёмкость считаются из тех деталей, что ты поставил.
-  Режимы как в ArduPilot: ALT_HOLD (держит высоту, стик газа = скорость набора), STABILIZE (ручной газ), ACRO.
-  ПК: Пробел ARM, W/S газ, A/D рыскание, стрелки тангаж/крен, M режим, C камера (с места / сзади / FPV), R сброс, Esc назад.
-  VR (Mode 2): левый стик газ + рыскание, правый тангаж + крен.
-  Пульт RC по USB (режим джойстика) или геймпад: кнопка «Пульт» в меню переключает раскладку.
-  Удар быстрее 3 м/с об стену/мебель или посадка быстрее 3.5 м/с = краш.
+FLIGHT
+  Mass, thrust, current and capacity come from the parts you installed.
+  Modes as in ArduPilot: ALT_HOLD (holds height, throttle stick = climb rate), STABILIZE (manual throttle), ACRO.
+  PC: Space ARM, W/S throttle, A/D yaw, arrows pitch/roll, M mode, C camera (pilot / chase / FPV), R reset, Esc back.
+  VR (Mode 2): left stick throttle + yaw, right stick pitch + roll.
+  USB RC radio (joystick mode) or gamepad: the "Input" button in the menu switches the axis map.
+  Hitting a wall/furniture faster than 3 m/s or landing faster than 3.5 m/s = crash.
 
-РАССТАНОВКА сохраняется в браузере сама. «Сохранить» ещё и скачивает vrlab_layout.json,
-его можно загрузить ссылкой в правом верхнем углу.
+The layout is saved in the browser automatically. "Save" also downloads vrlab_layout.json,
+which can be loaded with the link in the top-right corner.
 
-ФАЙЛЫ
-  catalog/catalog.json  все 77 предметов с характеристиками; catalog/*/ модели .glb
-  room/  оболочка комнаты по фото; main.js собранное приложение (исходники: src/)
+FILES
+  catalog/catalog.json  all 77 items with specs; catalog/*/ .glb models
+  room/  room shell from photos; main.js built app (sources in src/)

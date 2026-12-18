@@ -52,11 +52,11 @@ const C_B2G = new THREE.Matrix4().set(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0,
 const C_G2B = C_B2G.clone().invert();
 
 async function init() {
-  status('Загрузка каталога…');
+  status('Loading catalog…');
   catalog = await (await fetch(BASE + 'catalog/catalog.json')).json();
   for (const it of catalog.items) items[it.id] = it;
   try { slotMats = await (await fetch(BASE + 'catalog/drone/_slot_matrices.json')).json(); } catch (e) { slotMats = {}; }
-  status('Загрузка комнаты…');
+  status('Loading room…');
   const room = await new Promise((res, rej) => loader.load(BASE + 'room/Room_0001_shell_photo.glb', (g) => res(g.scene), undefined, rej));
   scene.add(room);
   room.updateMatrixWorld(true);
@@ -242,7 +242,7 @@ async function dropCarry() {
     carry = null; showSnapMarkers();
     await attachToSlot(e.id, slot);
     select(droneFrame);
-    toast('Установлено: ' + e.item.name + ' → ' + slot);
+    toast('Installed: ' + e.item.name + ' → ' + slot);
     return;
   }
   if (carry.ghost) scene.remove(carry.ghost);
@@ -262,11 +262,11 @@ function cancelCarry() {
 async function spawn(id) {
   if (mode === 'flight') return;
   if (carry) cancelCarry();
-  status('Загрузка ' + items[id].name + '…');
+  status('Loading ' + items[id].name + '…');
   const e = await makeEntry(id);
   status('');
   startCarry(e);
-  toast('Наведи и нажми, чтобы поставить. Q/E или правый стик — поворот.');
+  toast('Point and click to place. Q/E or right stick to rotate.');
 }
 
 // place the carried object where the ray hits a surface
@@ -330,7 +330,7 @@ function rotateCarried(deg) {
 // ---------------------------------------------------------------- panels
 let menu, card, hud;
 let tab = 'Furniture', page = 0, mode = 'build';
-const TABS = [['Furniture', 'Мебель'], ['Robots', 'Роботы'], ['Electronics (Arduino & maker)', 'Электроника'], ['Drone parts (ArduDrone QUAD)', 'Дрон']];
+const TABS = [['Furniture', 'Furniture'], ['Robots', 'Robots'], ['Electronics (Arduino & maker)', 'Electronics'], ['Drone parts (ArduDrone QUAD)', 'Drone']];
 const handMenu = new THREE.Group(), handCard = new THREE.Group();
 const deskMenu = new THREE.Group(), deskCard = new THREE.Group(), deskHud = new THREE.Group();
 
@@ -366,8 +366,8 @@ function refreshCard() { if (card) card.redraw(); }
 
 function drawMenu(P) {
   P.bg();
-  P.text('Лаборатория 0.0.01', 40, 50, { size: 40, bold: true });
-  P.text(mode === 'flight' ? 'режим: ПОЛЁТ' : 'режим: строительство и сборка', 984, 50, { size: 26, color: '#9fb3c8', align: 'right' });
+  P.text('Lab 0.0.01', 40, 50, { size: 40, bold: true });
+  P.text(mode === 'flight' ? 'mode: FLIGHT' : 'mode: build & assembly', 984, 50, { size: 26, color: '#9fb3c8', align: 'right' });
   if (mode === 'flight') return drawFlightMenu(P);
   // tabs
   TABS.forEach(([k, l], i) => P.button(30 + i * 243, 96, 230, 70, l, () => { tab = k; page = 0; P.redraw(); }, { active: tab === k }));
@@ -381,14 +381,14 @@ function drawMenu(P) {
     P.text(sizeStr(it.size_m), 974, 190 + k * 78 + 34, { size: 22, color: '#9fb3c8', align: 'right' });
   });
   P.button(30, 980, 150, 64, '◀', () => { page = Math.max(0, page - 1); P.redraw(); }, { disabled: page === 0 });
-  P.text(`стр. ${page + 1} / ${pages}  ·  ${list.length} шт.`, 512, 1012, { size: 26, align: 'center', color: '#9fb3c8' });
+  P.text(`page ${page + 1} / ${pages}  ·  ${list.length} items`, 512, 1012, { size: 26, align: 'center', color: '#9fb3c8' });
   P.button(844, 980, 150, 64, '▶', () => { page = Math.min(pages - 1, page + 1); P.redraw(); }, { disabled: page >= pages - 1 });
-  P.button(30, 1070, 300, 80, 'Сохранить', () => { saveLayout(); exportLayout(); toast('Сохранено'); });
-  P.button(362, 1070, 300, 80, 'Очистить', () => { clearAll(); });
-  if (renderer.xr.isPresenting) P.button(694, 980, 140, 64, 'Выйти', () => renderer.xr.getSession()?.end(), { size: 22, color: '#c0392b', active: true });
-  P.button(694, 1070, 300, 80, carry ? 'Отмена' : 'Сборка дрона', () => { if (carry) cancelCarry(); else { tab = 'Drone parts (ArduDrone QUAD)'; P.redraw(); } });
+  P.button(30, 1070, 300, 80, 'Save', () => { saveLayout(); exportLayout(); toast('Saved'); });
+  P.button(362, 1070, 300, 80, 'Clear all', () => { clearAll(); });
+  if (renderer.xr.isPresenting) P.button(694, 980, 140, 64, 'Exit VR', () => renderer.xr.getSession()?.end(), { size: 22, color: '#c0392b', active: true });
+  P.button(694, 1070, 300, 80, carry ? 'Cancel' : 'Build drone', () => { if (carry) cancelCarry(); else { tab = 'Drone parts (ArduDrone QUAD)'; P.redraw(); } });
 }
-function sizeStr(s) { if (!s) return ''; const [a, b, c] = s; const f = (v) => v >= 1 ? v.toFixed(2) + ' м' : Math.round(v * 1000) + ' мм'; return `${f(a)} × ${f(b)} × ${f(c)}`; }
+function sizeStr(s) { if (!s) return ''; const [a, b, c] = s; const f = (v) => v >= 1 ? v.toFixed(2) + ' m' : Math.round(v * 1000) + ' mm'; return `${f(a)} × ${f(b)} × ${f(c)}`; }
 
 function drawDroneTab(P) {
   const parts = catalog.items.filter((i) => isDrone(i));
@@ -401,7 +401,7 @@ function drawDroneTab(P) {
     P.button(x, y, 477, 60, (used ? '✓ ' : '') + lbl, () => spawn(it.id), { size: 24, disabled: it.kind === 'frame' && !!droneFrame });
   });
   let y = 186 + 7 * 70 + 18;
-  P.text('Обязательные места:', 40, y, { size: 26, bold: true }); y += 40;
+  P.text('Required slots:', 40, y, { size: 26, bold: true }); y += 40;
   const req = Object.keys(catalog.drone_assembly.required);
   req.forEach((s, i) => {
     const ok = droneFrame?.slots[s];
@@ -409,16 +409,16 @@ function drawDroneTab(P) {
   });
   y += 90;
   const m = droneMass();
-  P.text(droneFrame ? `Масса: ${m.toFixed(0)} г  ·  не хватает: ${st.missing.length}` : 'Рамы нет: нажми «Верстак + рама»', 40, y, { size: 26, color: '#cfd8e3' }); y += 50;
-  P.button(30, y, 300, 80, droneFrame ? 'Разобрать' : 'Верстак + рама', async () => { if (droneFrame) { for (const s of Object.keys(droneFrame.slots)) detachSlot(s); } else await ensureBench(); P.redraw(); });
-  P.button(362, y, 300, 80, 'Автосборка', async () => { await autoAssemble(); P.redraw(); });
-  P.button(694, y, 300, 80, 'ВЗЛЁТ ▶', () => enterFlight(), { disabled: !st.complete, active: st.complete, color: '#1f9d55' });
+  P.text(droneFrame ? `Mass: ${m.toFixed(0)} g  ·  missing: ${st.missing.length}` : 'No frame yet: press "Bench + frame"', 40, y, { size: 26, color: '#cfd8e3' }); y += 50;
+  P.button(30, y, 300, 80, droneFrame ? 'Disassemble' : 'Bench + frame', async () => { if (droneFrame) { for (const s of Object.keys(droneFrame.slots)) detachSlot(s); } else await ensureBench(); P.redraw(); });
+  P.button(362, y, 300, 80, 'Auto-assemble', async () => { await autoAssemble(); P.redraw(); });
+  P.button(694, y, 300, 80, 'TAKE OFF ▶', () => enterFlight(), { disabled: !st.complete, active: st.complete, color: '#1f9d55' });
 }
 function shortName(it) {
-  const m = { frame: 'Рама', motor: 'Мотор', prop: 'Винт', esc: 'ESC 4in1', fc: 'Полётник', battery: 'Батарея', gps: 'GPS', rx: 'Приёмник ELRS', telemetry: 'Телеметрия SiK', companion: 'Raspberry Pi', sensor: 'Оптич. поток + лидар' };
+  const m = { frame: 'Frame', motor: 'Motor', prop: 'Prop', esc: 'ESC 4in1', fc: 'Flight controller', battery: 'Battery', gps: 'GPS', rx: 'ELRS receiver', telemetry: 'SiK telemetry', companion: 'Raspberry Pi', sensor: 'Optical flow + lidar' };
   let s = m[it.kind] || it.name;
   if (it.id.startsWith('dcdc')) s = 'DC-DC 5 V 5 A';
-  if (it.id.startsWith('power_xt60')) s = 'Силовой провод XT60';
+  if (it.id.startsWith('power_xt60')) s = 'XT60 power lead';
   if (it.kind === 'prop') s += it.id.includes('ccw') ? ' CCW (M1,M2)' : ' CW (M3,M4)';
   if (it.kind === 'motor') s += ' ×4';
   return s;
@@ -428,10 +428,10 @@ function drawCard(P) {
   const e = carry?.entry || selected || hoverEntry;
   if (!e) {
     P.bg('rgba(18,22,30,0.80)');
-    P.text('Характеристики', 40, 60, { size: 38, bold: true });
-    P.wrap('Наведи луч или мышь на предмет, чтобы увидеть его карточку. Клик по предмету: выбрать. Клик по строке в меню: взять в руку.', 40, 140, 820, { size: 34 });
-    P.wrap('ПК: WASD ходьба, правая кнопка мыши: обзор, Q/E поворот, Del удалить, Tab скрыть меню.', 40, 400, 820, { size: 32, color: '#9fb3c8' });
-    P.wrap('VR: левый стик ходьба, правый стик поворот, курок выбрать/поставить, Y меню, B удалить.', 40, 600, 820, { size: 32, color: '#9fb3c8' });
+    P.text('Specifications', 40, 60, { size: 38, bold: true });
+    P.wrap('Point the ray or mouse at an object to see its card. Click an object to select it. Click a menu row to pick the item up.', 40, 140, 820, { size: 34 });
+    P.wrap('PC: WASD walk, right mouse button: look, Q/E rotate, Del delete, Tab hide menu.', 40, 400, 820, { size: 32, color: '#9fb3c8' });
+    P.wrap('VR: left stick walk, right stick turn, trigger select/place, Y menu, B delete.', 40, 600, 820, { size: 32, color: '#9fb3c8' });
     return;
   }
   const it = e.item;
@@ -440,12 +440,12 @@ function drawCard(P) {
   P.text(it.category, 40, 104, { size: 24, color: '#8fb8ff', maxW: 820 });
   let y = 160;
   const rows = [];
-  if (it.size_m) rows.push(['Габариты', sizeStr(it.size_m)]);
-  if (it.mass_g) rows.push(['Масса', it.mass_g + ' г']);
+  if (it.size_m) rows.push(['Dimensions', sizeStr(it.size_m)]);
+  if (it.mass_g) rows.push(['Mass', it.mass_g + ' g']);
   for (const [k, v] of Object.entries(it.specs || {})) rows.push([k, String(v)]);
   if (e === droneFrame) {
-    rows.push(['Собрано', Object.keys(e.slots).length + ' деталей']);
-    rows.push(['Масса дрона', droneMass().toFixed(0) + ' г']);
+    rows.push(['Assembled', Object.keys(e.slots).length + ' parts']);
+    rows.push(['Drone mass', droneMass().toFixed(0) + ' g']);
   }
   for (const [k, v] of rows.slice(0, 15)) {
     P.text(k, 40, y, { size: 27, color: "#9fb3c8", maxW: 300 });
@@ -454,20 +454,20 @@ function drawCard(P) {
     if (y > 850) break;
   }
   if (carry) {
-    P.wrap(carry.snapSlot ? 'Отпусти: встанет на место ' + carry.snapSlot : 'Наведи на поверхность и нажми, чтобы поставить.', 40, 900, 820, { size: 26, color: '#6ee7a0' });
+    P.wrap(carry.snapSlot ? 'Click: it snaps into slot ' + carry.snapSlot : 'Point at a surface and click to place.', 40, 900, 820, { size: 26, color: '#6ee7a0' });
     P.button(40, 990, 260, 80, '⟲ 15°', () => rotateCarried(15));
     P.button(320, 990, 260, 80, '⟳ 15°', () => rotateCarried(-15));
-    P.button(600, 990, 260, 80, 'Отмена', () => cancelCarry());
+    P.button(600, 990, 260, 80, 'Cancel', () => cancelCarry());
     return;
   }
   if (e === selected && mode === 'build') {
     const bx = [];
-    bx.push(['Переместить', () => { startCarry(e); }]);
-    bx.push(['Повернуть 90°', () => rotateCarried(90)]);
-    bx.push(['Копия', () => spawn(e.id)]);
-    bx.push(['Удалить', () => { removePlaced(e); saveLayout(); refreshMenu(); }]);
-    if (it.kind === 'robot') bx.push([e.anim ? 'Стоп суставы' : 'Двигать суставы', () => { e.anim = !e.anim; if (!e.anim) resetJoints(e); P.redraw(); saveLayout(); }]);
-    if (e === droneFrame && assemblyStatus().complete) bx.push(['ВЗЛЁТ ▶', () => enterFlight()]);
+    bx.push(['Move', () => { startCarry(e); }]);
+    bx.push(['Rotate 90°', () => rotateCarried(90)]);
+    bx.push(['Copy', () => spawn(e.id)]);
+    bx.push(['Delete', () => { removePlaced(e); saveLayout(); refreshMenu(); }]);
+    if (it.kind === 'robot') bx.push([e.anim ? 'Stop joints' : 'Move joints', () => { e.anim = !e.anim; if (!e.anim) resetJoints(e); P.redraw(); saveLayout(); }]);
+    if (e === droneFrame && assemblyStatus().complete) bx.push(['TAKE OFF ▶', () => enterFlight()]);
     bx.forEach(([l, cb], i) => P.button(40 + (i % 3) * 280, 880 + Math.floor(i / 3) * 100, 260, 84, l, cb, { size: 26 }));
   }
 }
@@ -488,10 +488,10 @@ function resetJoints(e) { for (const j of e.joints || []) setJoint(j, j.home); }
 let quad = null, flightCam = 'los', droneVisual = null, buildPose = null;
 const sticks = { thr: 0, roll: 0, pitch: 0, yaw: 0 };
 let world = null, gpMap = 0;
-const GP_MAPS = ['Геймпад (Mode 2)', 'Пульт RC USB (AETR)'];
+const GP_MAPS = ['Gamepad (Mode 2)', 'RC radio USB (AETR)'];
 
 function enterFlight() {
-  if (!assemblyStatus().complete) { toast('Дрон не собран'); return; }
+  if (!assemblyStatus().complete) { toast('Drone is not complete'); return; }
   if (carry) cancelCarry();
   const items_ = Object.values(droneFrame.slots).map((s) => items[s.id]);
   const motor = items_.find((i) => i.kind === 'motor'), bat = items_.find((i) => i.kind === 'battery'), esc = items_.find((i) => i.kind === 'esc');
@@ -520,7 +520,7 @@ function enterFlight() {
   }
   placePanels(renderer.xr.isPresenting);
   refreshMenu(); refreshCard();
-  toast('Полёт: ' + (renderer.xr.isPresenting ? 'A = арм, левый стик газ/рыскание, правый крен/тангаж' : 'Пробел = арм, W/S газ, A/D рыскание, стрелки наклон'));
+  toast('Flight: ' + (renderer.xr.isPresenting ? 'A = arm, left stick throttle/yaw, right stick pitch/roll' : 'Space = arm, W/S throttle, A/D yaw, arrows tilt'));
 }
 function exitFlight() {
   if (!quad) return;
@@ -540,39 +540,39 @@ function resetFlight() {
 function drawFlightMenu(P) {
   const q = quad; if (!q) return;
   let y = 120;
-  P.text('Дрон собран из ' + Object.keys(droneFrame.slots).length + ' деталей', 40, y, { size: 28, bold: true }); y += 50;
+  P.text('Drone built from ' + Object.keys(droneFrame.slots).length + ' parts', 40, y, { size: 28, bold: true }); y += 50;
   const rows = [
-    ['Взлётная масса', (q.p.mass_kg * 1000).toFixed(0) + ' г'],
-    ['Тяга макс.', `${q.p.motors} × ${q.p.max_thrust_n} Н = ${(q.p.motors * q.p.max_thrust_n / 9.81).toFixed(2)} кгс`],
-    ['Тяговооружённость', q.twr.toFixed(1) + ' : 1'],
-    ['Газ висения', (q.hoverThrottle() * 100).toFixed(0) + ' %'],
-    ['Батарея', `${q.p.cells}S ${q.p.capacity_mah} мА·ч`],
-    ['Висение (оценка)', estHover(q)],
+    ['Take-off mass', (q.p.mass_kg * 1000).toFixed(0) + ' g'],
+    ['Max thrust', `${q.p.motors} × ${q.p.max_thrust_n} N = ${(q.p.motors * q.p.max_thrust_n / 9.81).toFixed(2)} kgf`],
+    ['Thrust-to-weight', q.twr.toFixed(1) + ' : 1'],
+    ['Hover throttle', (q.hoverThrottle() * 100).toFixed(0) + ' %'],
+    ['Battery', `${q.p.cells}S ${q.p.capacity_mah} mAh`],
+    ['Hover (estimate)', estHover(q)],
   ];
   for (const [k, v] of rows) { P.text(k, 40, y, { size: 26, color: '#9fb3c8' }); P.text(v, 984, y, { size: 26, align: 'right' }); y += 46; }
   y += 20;
-  P.text('Режим полёта (как в ArduPilot):', 40, y, { size: 26, bold: true }); y += 50;
+  P.text('Flight mode (as in ArduPilot):', 40, y, { size: 26, bold: true }); y += 50;
   MODES.forEach((m, i) => P.button(30 + i * 325, y, 315, 76, m, () => { q.mode = m; if (m === 'ALT_HOLD') q.altTarget = q.pos.y; P.redraw(); }, { active: q.mode === m }));
   y += 100;
   P.button(30, y, 470, 80, q.armed ? 'DISARM' : 'ARM', () => { q.arm(sticks.thr); P.redraw(); }, { active: q.armed, color: '#c0392b' });
-  P.button(524, y, 470, 80, 'Сброс на верстак', () => { resetFlight(); P.redraw(); });
+  P.button(524, y, 470, 80, 'Reset to bench', () => { resetFlight(); P.redraw(); });
   y += 100;
   if (!renderer.xr.isPresenting) {
-    P.text('Камера:', 40, y + 38, { size: 26 });
-    [['los', 'С места'], ['chase', 'Сзади'], ['fpv', 'FPV']].forEach(([k, l], i) => P.button(200 + i * 265, y, 250, 76, l, () => { flightCam = k; P.redraw(); }, { active: flightCam === k }));
+    P.text('Camera:', 40, y + 38, { size: 26 });
+    [['los', 'Pilot view'], ['chase', 'Chase'], ['fpv', 'FPV']].forEach(([k, l], i) => P.button(200 + i * 265, y, 250, 76, l, () => { flightCam = k; P.redraw(); }, { active: flightCam === k }));
     y += 100;
   }
-  P.button(30, y, 470, 76, 'Пульт: ' + GP_MAPS[gpMap], () => { gpMap = (gpMap + 1) % GP_MAPS.length; P.redraw(); }, { size: 22 });
-  P.button(524, y, 470, 76, '◀ Назад к сборке', () => exitFlight());
+  P.button(30, y, 470, 76, 'Input: ' + GP_MAPS[gpMap], () => { gpMap = (gpMap + 1) % GP_MAPS.length; P.redraw(); }, { size: 22 });
+  P.button(524, y, 470, 76, '◀ Back to assembly', () => exitFlight());
   y += 100;
   P.wrap(renderer.xr.isPresenting
-    ? 'VR: A — арм/дизарм. Левый стик: газ (в ALT_HOLD: набор высоты) и рыскание, правый стик: тангаж и крен. B — сброс.'
-    : 'ПК: Пробел арм, W/S газ, A/D рыскание, стрелки тангаж/крен, M режим, C камера, R сброс, Esc назад.', 40, y, 940, { size: 24, color: '#9fb3c8' });
+    ? 'VR: A arm/disarm. Left stick: throttle (climb rate in ALT_HOLD) and yaw, right stick: pitch and roll. B reset.'
+    : 'PC: Space arm, W/S throttle, A/D yaw, arrows pitch/roll, M mode, C camera, R reset, Esc back.', 40, y, 940, { size: 24, color: '#9fb3c8' });
 }
 function estHover(q) {
   const thrust = q.p.mass_kg * 9.81, i = 0.48 * Math.pow(thrust, 1.5) + q.p.extra_current_a;
   const min = q.p.capacity_mah * 0.8 / 1000 / i * 60;
-  return `${i.toFixed(1)} A → ~${min.toFixed(1)} мин до 20 %`;
+  return `${i.toFixed(1)} A → ~${min.toFixed(1)} min to 20 %`;
 }
 
 function drawHud(P) {
@@ -582,22 +582,22 @@ function drawHud(P) {
   const alt = q.pos.y - (q.groundY ?? 0);
   const cell = q.voltage / q.p.cells;
   const cols = [
-    ['ГАЗ', (q.throttle * 100).toFixed(0) + '%'], ['ВЫС', (q.pos.y).toFixed(2) + ' м'], ['СКОР', q.vel.length().toFixed(1) + ' м/с'],
-    ['БАТ', q.voltage.toFixed(1) + ' V'], ['ТОК', q.current.toFixed(1) + ' A'], ['мА·ч', q.used_mah.toFixed(0)],
+    ['THR', (q.throttle * 100).toFixed(0) + '%'], ['ALT', (q.pos.y).toFixed(2) + ' m'], ['SPD', q.vel.length().toFixed(1) + ' m/s'],
+    ['BAT', q.voltage.toFixed(1) + ' V'], ['CUR', q.current.toFixed(1) + ' A'], ['mAh', q.used_mah.toFixed(0)],
   ];
   cols.forEach(([k, v], i) => {
     const x = 30 + i * 178;
     P.text(k, x, 50, { size: 24, color: '#9fb3c8' });
-    P.text(v, x, 100, { size: 38, bold: true, color: k === 'БАТ' && cell < 3.5 ? '#ff8a80' : '#ffffff' });
+    P.text(v, x, 100, { size: 38, bold: true, color: k === 'BAT' && cell < 3.5 ? '#ff8a80' : '#ffffff' });
   });
   P.text(q.mode, 30, 170, { size: 34, bold: true, color: '#8fb8ff' });
   P.text(q.crashed ? 'CRASH' : q.armed ? 'ARMED' : 'DISARMED', 330, 170, { size: 34, bold: true, color: q.crashed ? '#ff5252' : q.armed ? '#ffb74d' : '#6ee7a0' });
-  P.text(`${fmtT(q.t)}   SoC ${(q.soc * 100).toFixed(0)}%   над опорой ${alt.toFixed(2)} м`, 620, 170, { size: 26 });
+  P.text(`${fmtT(q.t)}   SoC ${(q.soc * 100).toFixed(0)}%   AGL ${alt.toFixed(2)} m`, 620, 170, { size: 26 });
   P.text(q.msg || '', 30, 240, { size: 30, color: '#ffd54f', maxW: 1040 });
   // stick indicators
   const st = (cx, x, y) => { const c = P.ctx; c.strokeStyle = '#506080'; c.lineWidth = 3; c.strokeRect(cx - 45, 270, 90, 70); c.fillStyle = '#8fb8ff'; c.beginPath(); c.arc(cx + x * 40, 305 - y * 30, 9, 0, 7); c.fill(); };
   st(900, sticks.yaw, q.mode === 'ALT_HOLD' ? sticks.thr : sticks.thr * 2 - 1); st(1010, sticks.roll, sticks.pitch);
-  P.text(`T/W ${q.twr.toFixed(1)}  ·  макс. выс ${q.maxAlt.toFixed(1)} м  ·  макс. ${q.maxSpeed.toFixed(1)} м/с`, 30, 305, { size: 24, color: '#9fb3c8' });
+  P.text(`T/W ${q.twr.toFixed(1)}  ·  max alt ${q.maxAlt.toFixed(1)} m  ·  max ${q.maxSpeed.toFixed(1)} m/s`, 30, 305, { size: 24, color: '#9fb3c8' });
 }
 function fmtT(t) { const m = Math.floor(t / 60), s = Math.floor(t % 60); return `${m}:${String(s).padStart(2, '0')}`; }
 
@@ -675,7 +675,7 @@ async function clickRay(ray) {
   // click on an assembled part takes it off the frame
   if (o.userData.slot && e === droneFrame && selected === droneFrame) {
     const id = detachSlot(o.userData.slot);
-    const ne = await makeEntry(id); startCarry(ne); toast('Снято с рамы: ' + items[id].name);
+    const ne = await makeEntry(id); startCarry(ne); toast('Removed from frame: ' + items[id].name);
     return;
   }
   select(e);
@@ -925,4 +925,4 @@ window.__RC = THREE.Raycaster;
 window.__lab = { hoverRay, clickRay, slotWorldPos, get droneFrame() { return droneFrame; }, get carry() { return carry; }, detachSlot, spawn, enterFlight, exitFlight, autoAssemble, ensureBench, placed, items: () => items, get quad() { return quad; }, get mode() { return mode; }, dropCarry, select, camera, rig, renderer, scene, keys, update, assemblyStatus, droneMass, hud: () => hud, menu: () => menu, card: () => card, setTab: (t) => { tab = t; menu.redraw(); }, setCam: (c) => { flightCam = c; } };
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
-init().catch((e) => { console.error(e); status('Ошибка: ' + e.message + ' (запусти через start.bat, а не двойным кликом по index.html)'); });
+init().catch((e) => { console.error(e); status('Error: ' + e.message + ' (run start.bat, do not double-click index.html)'); });

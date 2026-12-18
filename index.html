@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VR Lab 0.0.01</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="claude:search" content="A WebXR virtual lab room where you place furniture, industrial robots and Arduino modules, read their spec cards, assemble a 5-inch FPV quadcopter part by part and then fly it in a physics simulation. Works with mouse and keyboard or a VR headset.">
@@ -11,8 +11,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#20242b;font-family:"S
 #tools{position:fixed;right:12px;top:10px;font-size:13px;color:#9fb3c8}
 #tools label{cursor:pointer;text-decoration:underline}
 </style></head><body>
-<div id="loading">Загрузка лаборатории 0.0.01…</div>
+<div id="loading">Loading lab 0.0.01…</div>
 <div id="status"></div><div id="toast"></div>
-<div id="tools"><label>Загрузить расстановку (.json)<input id="importFile" type="file" accept=".json" hidden></label></div>
+<div id="tools"><label>Load layout (.json)<input id="importFile" type="file" accept=".json" hidden></label></div>
 <script type="module" src="main.js"></script>
 </body></html>
