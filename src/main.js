@@ -242,7 +242,7 @@ async function dropCarry() {
     carry = null; showSnapMarkers();
     await attachToSlot(e.id, slot);
     select(droneFrame);
-    toast('Installed: ' + e.item.name + ' → ' + slot);
+    toast('Installed: ' + e.item.name + ' → ' + slot + '. ' + (STEP_TIP[slot] || ''));
     return;
   }
   if (carry.ghost) scene.remove(carry.ghost);
@@ -328,7 +328,10 @@ function rotateCarried(deg) {
 }
 
 // ---------------------------------------------------------------- panels
-let menu, card, hud;
+let menu, card, hud, guide;
+let pinned = false, leftGrip = null;
+const handle = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 0.035), new THREE.MeshBasicMaterial({ color: 0x8fb8ff, transparent: true, opacity: 0.85 }));
+handle.userData.handle = true;
 let tab = 'Furniture', page = 0, mode = 'build';
 const TABS = [['Furniture', 'Furniture'], ['Robots', 'Robots'], ['Electronics (Arduino & maker)', 'Electronics'], ['Drone parts (ArduDrone QUAD)', 'Drone']];
 const handMenu = new THREE.Group(), handCard = new THREE.Group();
@@ -338,6 +341,7 @@ function buildPanels() {
   menu = new Panel(1024, 1180, 0.36, 'menu');
   card = new Panel(900, 1100, 0.30, 'card');
   hud = new Panel(1100, 360, 0.5, 'hud');
+  guide = new Panel(900, 1100, 0.30, 'guide');
   // desktop: panels hang in front of the camera
   camera.add(deskMenu, deskCard, deskHud);
   deskMenu.position.set(-0.36, -0.02, -0.75); deskCard.position.set(0.39, 0.02, -0.75); deskHud.position.set(0, -0.3, -0.8);
@@ -345,24 +349,37 @@ function buildPanels() {
   // VR: menu on the left wrist, card next to it
   handMenu.position.set(0.02, 0.06, -0.12); handMenu.rotation.set(-0.9, 0, 0);
   handCard.position.set(0.36, 0.0, 0.0);
-  menu.setDraw(drawMenu); card.setDraw(drawCard); hud.setDraw(drawHud);
+  menu.setDraw(drawMenu); card.setDraw(drawCard); hud.setDraw(drawHud); guide.setDraw(drawGuide);
   placePanels(false);
 }
 function placePanels(vr) {
   if (vr) {
     handMenu.add(menu.mesh); handMenu.add(card.mesh); card.mesh.position.set(0.36, 0.03, 0);
+    handMenu.add(guide.mesh); guide.mesh.position.set(-0.36, 0.03, 0);
+    handMenu.add(handle); handle.position.set(0.0, 0.235, 0);
     deskHud.remove(hud.mesh);
     camera.add(hud.mesh); hud.mesh.position.set(0, -0.32, -0.9); hud.mesh.scale.setScalar(0.9);
   } else {
     deskMenu.add(menu.mesh); deskCard.add(card.mesh); card.mesh.position.set(0, 0, 0);
+    deskCard.add(guide.mesh); guide.mesh.position.set(0, 0, 0);
     deskHud.add(hud.mesh); hud.mesh.position.set(0, 0, 0); hud.mesh.scale.setScalar(1);
   }
   menu.mesh.visible = menuVisible; card.mesh.visible = menuVisible && mode !== 'flight';
+  const showGuide = menuVisible && mode !== 'flight' && tab === 'Drone parts (ArduDrone QUAD)';
+  guide.mesh.visible = showGuide && (vr || !(selected || carry || hoverEntry));
+  if (!vr && showGuide && guide.mesh.visible) card.mesh.visible = false;
+  handle.visible = vr && menuVisible && mode !== 'flight';
   hud.mesh.visible = mode === 'flight';
 }
 let menuVisible = true;
-function refreshMenu() { if (menu) menu.redraw(); if (hud) hud.redraw(); }
-function refreshCard() { if (card) card.redraw(); }
+function refreshMenu() { if (menu) menu.redraw(); if (hud) hud.redraw(); if (guide) { guide.redraw(); placePanels(renderer.xr.isPresenting); } }
+function pinMenu(on) {
+  pinned = on;
+  if (on) scene.attach(handMenu);
+  else if (leftGrip) { leftGrip.add(handMenu); handMenu.position.set(0.02, 0.06, -0.12); handMenu.rotation.set(-0.9, 0, 0); handMenu.scale.setScalar(1); }
+  refreshMenu();
+}
+function refreshCard() { if (card) { card.redraw(); placePanels(renderer.xr.isPresenting); } }
 
 function drawMenu(P) {
   P.bg();
@@ -370,7 +387,7 @@ function drawMenu(P) {
   P.text(mode === 'flight' ? 'mode: FLIGHT' : 'mode: build & assembly', 984, 50, { size: 26, color: '#9fb3c8', align: 'right' });
   if (mode === 'flight') return drawFlightMenu(P);
   // tabs
-  TABS.forEach(([k, l], i) => P.button(30 + i * 243, 96, 230, 70, l, () => { tab = k; page = 0; P.redraw(); }, { active: tab === k }));
+  TABS.forEach(([k, l], i) => P.button(30 + i * 243, 96, 230, 70, l, () => { tab = k; page = 0; refreshMenu(); }, { active: tab === k }));
   if (tab === 'Drone parts (ArduDrone QUAD)') return drawDroneTab(P);
   const list = catalog.items.filter((i) => i.category === tab);
   const per = 10, pages = Math.ceil(list.length / per);
@@ -385,6 +402,7 @@ function drawMenu(P) {
   P.button(844, 980, 150, 64, '▶', () => { page = Math.min(pages - 1, page + 1); P.redraw(); }, { disabled: page >= pages - 1 });
   P.button(30, 1070, 300, 80, 'Save', () => { saveLayout(); exportLayout(); toast('Saved'); });
   P.button(362, 1070, 300, 80, 'Clear all', () => { clearAll(); });
+  if (renderer.xr.isPresenting) P.button(200, 980, 140, 64, pinned ? 'To hand' : 'Pin', () => pinMenu(!pinned), { size: 22, active: pinned });
   if (renderer.xr.isPresenting) P.button(694, 980, 140, 64, 'Exit VR', () => renderer.xr.getSession()?.end(), { size: 22, color: '#c0392b', active: true });
   P.button(694, 1070, 300, 80, carry ? 'Cancel' : 'Build drone', () => { if (carry) cancelCarry(); else { tab = 'Drone parts (ArduDrone QUAD)'; P.redraw(); } });
 }
@@ -692,10 +710,12 @@ const ctrls = [0, 1].map((i) => {
   const st = { c, grip, line, hand: null, gp: null, prevBtn: [], snapReady: true, ray: new THREE.Raycaster() };
   c.addEventListener('connected', (ev) => {
     st.hand = ev.data.handedness; st.gp = ev.data.gamepad;
-    if (st.hand === 'left') { grip.add(handMenu); line.visible = false; }
+    if (st.hand === 'left') { leftGrip = grip; if (!pinned) grip.add(handMenu); line.visible = false; }
   });
   c.addEventListener('disconnected', () => { st.gp = null; });
-  c.addEventListener('selectstart', () => { if (st.hand === 'left' && mode !== 'flight') return; activeCtrl = st; clickRay(ctrlRay(st)); });
+  c.addEventListener('selectstart', () => { if (st.hand === 'left' && mode !== 'flight' && !pinned) return; activeCtrl = st; clickRay(ctrlRay(st)); });
+  c.addEventListener('squeezestart', () => squeezeStart(st));
+  c.addEventListener('squeezeend', () => squeezeEnd(st));
   rig.add(c); rig.add(grip);
   return st;
 });
@@ -716,6 +736,152 @@ renderer.xr.addEventListener('sessionstart', () => {
 renderer.xr.addEventListener('sessionend', () => {
   camera.position.set(0, EYE, 0); placePanels(false);
 });
+
+// ---------------------------------------------------------------- grab with the hand (grip button)
+let panelDrag = null;
+function squeezeStart(st) {
+  if (mode === 'flight' || st.held) return;
+  scene.updateMatrixWorld();
+  const ray = ctrlRay(st);
+  // grab the menu (handle or any panel) to move it, it stays where you let go
+  const ph = ray.intersectObjects([handle, menu.mesh, card.mesh, guide.mesh].filter((m) => m.visible && isVisibleChain(m)), false);
+  if (ph.length && renderer.xr.isPresenting) { pinned = true; st.c.attach(handMenu); panelDrag = st; menu.redraw(); return; }
+  // grab an object: nearest under the ray within arm's reach + a bit
+  ray.far = 3;
+  const hits = ray.intersectObjects(placed.map((e) => e.group), true);
+  if (!hits.length) return;
+  const o = hits[0].object; let e = o.userData.entry;
+  if (!e || e.item.kind === 'robot' && false) return;
+  (async () => {
+    if (o.userData.slot && e === droneFrame) {
+      // take an installed part off the frame, in place
+      const slot = o.userData.slot, wm = new THREE.Matrix4().copy(droneFrame.inner.matrixWorld).multiply(slotMatrixG(droneFrame.slots[slot].id, slot));
+      const id = detachSlot(slot); e = await makeEntry(id);
+      const p = new THREE.Vector3(), q = new THREE.Quaternion(), sc = new THREE.Vector3(); wm.decompose(p, q, sc);
+      e.group.position.copy(p).sub(new THREE.Vector3(0, e.inner.position.y, 0).applyQuaternion(q)); e.group.quaternion.copy(q);
+      scene.add(e.group);
+      toast('Removed from frame: ' + items[id].name);
+    } else {
+      const i = placed.indexOf(e); if (i >= 0) placed.splice(i, 1);
+      if (e === droneFrame && e.group) { /* frame moves with everything on it */ }
+    }
+    e.group.traverse((m) => { if (m.isMesh) m.userData.carrying = true; });
+    st.c.attach(e.group); st.held = { e, snap: null };
+    select(e);
+  })();
+}
+function updateHeld(st) {
+  const h = st.held, e = h.e;
+  h.snap = null;
+  if (!isDrone(e.item) || !droneFrame || e === droneFrame) return;
+  const p = e.group.getWorldPosition(new THREE.Vector3());
+  let best = null, bd = 0.06;
+  for (const s of freeSlots(e.id)) { const d = slotWorldPos(e.id, s).distanceTo(p); if (d < bd) { bd = d; best = s; } }
+  h.snap = best;
+  if (best) {
+    if (!h.ghost || h.ghostSlot !== best) {
+      if (h.ghost) scene.remove(h.ghost);
+      const g = e.src.clone(true); g.traverse((m) => { if (m.isMesh) { m.material = MAT_GHOST; m.userData.carrying = true; } });
+      g.matrixAutoUpdate = false; h.ghost = g; h.ghostSlot = best; scene.add(g);
+    }
+    droneFrame.inner.updateMatrixWorld(true);
+    h.ghost.matrix.copy(droneFrame.inner.matrixWorld).multiply(slotMatrixG(e.id, best)); h.ghost.visible = true;
+    const pulse = st.gp?.hapticActuators?.[0]; if (pulse && !h.buzzed) { pulse.pulse?.(0.3, 30); h.buzzed = true; }
+  } else { if (h.ghost) h.ghost.visible = false; h.buzzed = false; }
+}
+async function squeezeEnd(st) {
+  if (panelDrag === st) { scene.attach(handMenu); panelDrag = null; return; }
+  const h = st.held; if (!h) return;
+  st.held = null;
+  const e = h.e;
+  if (h.ghost) scene.remove(h.ghost);
+  e.group.traverse((m) => { if (m.isMesh) m.userData.carrying = false; });
+  if (h.snap && droneFrame) {
+    st.c.remove(e.group);
+    await attachToSlot(e.id, h.snap);
+    st.gp?.hapticActuators?.[0]?.pulse?.(0.8, 80);
+    toast('Installed: ' + e.item.name + ' → ' + h.snap + '. ' + (STEP_TIP[h.snap] || ''));
+    select(droneFrame); refreshMenu(); saveLayout();
+    return;
+  }
+  // let go: keep only the yaw and drop it onto whatever is below
+  scene.attach(e.group);
+  const yaw = new THREE.Euler().setFromQuaternion(e.group.quaternion, 'YXZ').y;
+  e.group.quaternion.setFromEuler(new THREE.Euler(0, yaw, 0));
+  const p = e.group.position;
+  tmpRay.set(p.clone().add(new THREE.Vector3(0, 0.02, 0)), new THREE.Vector3(0, -1, 0)); tmpRay.far = 10;
+  const d = tmpRay.intersectObjects(placementTargets(), true).filter((x) => !x.object.userData.carrying && !e.group.getObjectById(x.object.id));
+  p.y = d.length ? d[0].point.y : 0;
+  clampInRoom(p, 0.05);
+  placed.push(e);
+  if (e.item.kind === 'frame' && !droneFrame) droneFrame = e;
+  select(e); saveLayout(); refreshMenu();
+}
+
+// ---------------------------------------------------------------- assembly guide
+const STEPS = [
+  { slots: ['FRAME'], t: 'Frame', d: 'Put the Source One V6 frame on the bench ("Bench + frame"). Front = the side with the camera plates, facing away from you.' },
+  { slots: ['ESC'], t: 'ESC (bottom of the stack)', d: 'T-Hobby F55A 4in1 goes first on the 30.5 mm stack, battery pads to the rear. Real build: silicone grommets, 4x M3 nylon nuts; solder the 4 motor wires later.' },
+  { slots: ['FC'], t: 'Flight controller (top of the stack)', d: 'Matek H743-SLIM V3 above the ESC, arrow pointing forward. Connect the 10->8 pin ESC cable before you tighten it.' },
+  { slots: ['M1', 'M2', 'M3', 'M4'], t: 'Motors M1-M4', d: '4x M3x8 per motor (M3x6 is too short for 6 mm arms, longer than M3x10 hits the windings). M1 front-right, M2 rear-left, M3 front-left, M4 rear-right. Then solder the wires to the ESC pads.' },
+  { slots: ['RX'], t: 'ELRS receiver', d: 'BetaFPV Nano 868 to UART6 (CRSF). Antenna out of the props.' },
+  { slots: ['GPS'], t: 'GPS + compass (optional)', d: 'HGLRC M100 on the rear mast, arrow forward, away from power wires.' },
+  { slots: ['TLM', 'PI', 'DCDC', 'FLOW', 'XT60'], t: 'Telemetry, Pi, DC-DC, flow, XT60 (optional)', d: 'SiK in the nose bay, Pi Zero 2 W with the 5 V DC-DC, optical flow under the nose, XT60 pigtail at the rear.' },
+  { slots: ['P1', 'P2', 'P3', 'P4'], t: 'Props (always last)', d: 'CCW props on M1/M2, CW props on M3/M4, M5 nylock nuts. In real life fit props only right before flying.' },
+  { slots: ['BAT'], t: 'Battery', d: 'CNHL 1300 6S on top, strap through the front slots, lead to the XT60 at the rear. Then TAKE OFF.' },
+];
+const STEP_TIP = {};
+for (const st of STEPS) for (const sl of st.slots) STEP_TIP[sl] = 'Next: ' + (STEPS[STEPS.indexOf(st) + (st.slots.length === 1 ? 1 : 0)]?.t || 'TAKE OFF');
+function stepDone(st) {
+  if (st.slots[0] === 'FRAME') return !!droneFrame;
+  const opt = st.slots.every((sl) => catalog.drone_assembly.optional.includes(sl));
+  return droneFrame && (st.slots.every((sl) => droneFrame.slots[sl]) || (opt && STEPS.indexOf(st) < STEPS.indexOf(currentStep())));
+}
+function currentStep() {
+  for (const st of STEPS) {
+    if (st.slots[0] === 'FRAME') { if (!droneFrame) return st; continue; }
+    const req = st.slots.filter((sl) => !catalog.drone_assembly.optional.includes(sl));
+    if (req.length && req.some((sl) => !droneFrame?.slots[sl])) return st;
+  }
+  return null;
+}
+function drawGuide(P) {
+  P.bg('rgba(16,26,22,0.92)');
+  P.text('Assembly guide', 40, 56, { size: 38, bold: true });
+  const cur = currentStep();
+  let y = 120;
+  STEPS.forEach((st, i) => {
+    const done = st.slots[0] === 'FRAME' ? !!droneFrame : droneFrame && st.slots.every((sl) => droneFrame.slots[sl]);
+    const isCur = st === cur;
+    P.text(`${done ? '✓' : isCur ? '▶' : '○'} ${i + 1}. ${st.t}`, 40, y, { size: 28, bold: isCur, color: done ? '#6ee7a0' : isCur ? '#ffd54f' : '#cfd8e3', maxW: 820 });
+    y += 46;
+    if (isCur) { const n = P.wrap(st.d, 70, y, 790, { size: 25, color: '#e8edf5', maxLines: 6 }); y += n * 33 + 14; }
+  });
+  P.wrap(cur ? 'Grip button: grab a part with your hand. A green ghost and a buzz show the right spot; let go to fix it.' : 'Drone complete: press TAKE OFF.', 40, Math.max(y + 10, 960), 820, { size: 24, color: '#9fb3c8', maxLines: 3 });
+}
+
+const guideMarkers = [];
+let gmKey = '';
+function updateGuideMarkers(t) {
+  const cur = mode === 'build' && droneFrame ? currentStep() : null;
+  const want = cur ? cur.slots.filter((sl) => sl !== 'FRAME' && !droneFrame.slots[sl]) : [];
+  const key = want.join(',') + (droneFrame ? droneFrame.uid : '');
+  if (key !== gmKey) {
+    gmKey = key;
+    for (const m of guideMarkers) scene.remove(m);
+    guideMarkers.length = 0;
+    for (const sl of want) {
+      const p = partForSlot(sl); if (!p) continue;
+      const m = new THREE.Mesh(new THREE.TorusGeometry(0.014, 0.0025, 8, 24), new THREE.MeshBasicMaterial({ color: 0xffd54f }));
+      m.userData.slot = sl; m.userData.part = p.id; scene.add(m); guideMarkers.push(m);
+    }
+  }
+  for (const m of guideMarkers) {
+    m.position.copy(slotWorldPos(m.userData.part, m.userData.slot)).add(new THREE.Vector3(0, 0.012, 0));
+    m.rotation.x = Math.PI / 2; m.scale.setScalar(1 + 0.25 * Math.sin(t * 6));
+    m.visible = !carry;
+  }
+}
 
 // ---------------------------------------------------------------- toast
 let toastT = 0;
@@ -810,7 +976,8 @@ function update(dt, t) {
   else {
     for (const st of ctrls) {
       if (!st.gp) continue;
-      if (st.hand === 'left' && mode !== 'flight') { st.line.visible = false; continue; }
+      if (st.hand === 'left' && mode !== 'flight' && !pinned) { st.line.visible = false; continue; }
+      if (st.held) { updateHeld(st); }
       const ray = ctrlRay(st);
       const isActive = activeCtrl ? st === activeCtrl : st.hand === 'right';
       if (!isActive && carry) continue;
@@ -828,6 +995,7 @@ function update(dt, t) {
     });
   }
   if (selected && !carry && (Math.floor(t * 10) % 3 === 0)) selBox.setFromObject(selected.group);
+  updateGuideMarkers(t);
   // --- flight
   if (mode === 'flight' && quad) flightUpdate(dt, vr);
   if (toastT && performance.now() > toastT) { $('toast').style.opacity = 0; toastT = 0; }
@@ -922,7 +1090,7 @@ renderer.setAnimationLoop(() => {
 
 // expose for tests
 window.__RC = THREE.Raycaster;
-window.__lab = { hoverRay, clickRay, slotWorldPos, get droneFrame() { return droneFrame; }, get carry() { return carry; }, detachSlot, spawn, enterFlight, exitFlight, autoAssemble, ensureBench, placed, items: () => items, get quad() { return quad; }, get mode() { return mode; }, dropCarry, select, camera, rig, renderer, scene, keys, update, assemblyStatus, droneMass, hud: () => hud, menu: () => menu, card: () => card, setTab: (t) => { tab = t; menu.redraw(); }, setCam: (c) => { flightCam = c; } };
+window.__lab = { updateHeld, squeezeStart, squeezeEnd, pinMenu, currentStep, guide: () => guide,  hoverRay, clickRay, slotWorldPos, get droneFrame() { return droneFrame; }, get carry() { return carry; }, detachSlot, spawn, enterFlight, exitFlight, autoAssemble, ensureBench, placed, items: () => items, get quad() { return quad; }, get mode() { return mode; }, dropCarry, select, camera, rig, renderer, scene, keys, update, assemblyStatus, droneMass, hud: () => hud, menu: () => menu, card: () => card, setTab: (t) => { tab = t; menu.redraw(); }, setCam: (c) => { flightCam = c; } };
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 init().catch((e) => { console.error(e); status('Error: ' + e.message + ' (run start.bat, do not double-click index.html)'); });

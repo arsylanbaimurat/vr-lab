@@ -13,11 +13,15 @@ PC CONTROLS
   Q / E or mouse wheel: rotate the carried item, Del: delete, Esc: cancel, Tab: hide menu
 
 VR CONTROLS
+  Grip on the menu (or its blue bar): grab the whole menu, move it, let go - it stays in the air. "Pin" / "To hand" in the menu.
+  Grip on an object: hold it in your hand; let go and it drops onto the table/floor below.
   Left stick: walk, right stick: 30 deg snap turn (with an item in hand: rotate the item)
   Right trigger: press buttons / pick up / place. Menu and spec card sit on the left hand, Y hides them
   B: delete selected (in flight: reset), A: ARM/DISARM in flight, "Exit VR" button in the menu
 
 DRONE ASSEMBLY
+  The Assembly guide panel (Drone tab) shows the build order step by step; yellow rings mark the next slots.
+  Grab a part with grip, bring it to the ring: green ghost + buzz = right place, let go to fix it.
   "Drone" tab -> "Bench + frame". Take parts from the list and bring them to the frame:
   green dots show free slots, a ghost shows where the part will snap.
   CCW props fit only M1/M2, CW props only M3/M4 (as on the real Source One V6).
