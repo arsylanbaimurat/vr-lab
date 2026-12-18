@@ -77,6 +77,7 @@ async function init() {
   status('');
   $('loading')?.remove();
   window.__READY__ = true;
+  autoEnter();
 }
 
 // ---------------------------------------------------------------- placed objects
@@ -1203,6 +1204,35 @@ renderer.setAnimationLoop(() => {
 // expose for tests
 window.__RC = THREE.Raycaster;
 window.__lab = { startJob,  updateHeld, squeezeStart, squeezeEnd, pinMenu, currentStep, guide: () => guide,  hoverRay, clickRay, slotWorldPos, get droneFrame() { return droneFrame; }, get carry() { return carry; }, detachSlot, spawn, enterFlight, exitFlight, autoAssemble, ensureBench, placed, items: () => items, get quad() { return quad; }, get mode() { return mode; }, dropCarry, select, camera, rig, renderer, scene, keys, update, assemblyStatus, droneMass, hud: () => hud, menu: () => menu, card: () => card, setTab: (t) => { tab = t; menu.redraw(); }, setCam: (c) => { flightCam = c; } };
+
+
+// ---------------------------------------------------------------- auto-enter VR when launched as an installed app (TWA / PWA)
+const APP_MODE = /[?&](vr|app)=1/.test(location.search) || document.referrer.startsWith('android-app://') ||
+  ['standalone', 'fullscreen', 'minimal-ui'].some((m) => window.matchMedia?.(`(display-mode: ${m})`).matches);
+let autoTried = false;
+async function enterVR() {
+  if (renderer.xr.isPresenting || !navigator.xr) return false;
+  try {
+    if (!(await navigator.xr.isSessionSupported('immersive-vr'))) return false;
+    const session = await navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor', 'bounded-floor', 'hand-tracking', 'layers'] });
+    await renderer.xr.setSession(session);
+    $('tapvr')?.remove();
+    return true;
+  } catch (e) { console.warn('enterVR', e); return false; }
+}
+async function autoEnter() {
+  if (!APP_MODE || autoTried) return;
+  autoTried = true;
+  if (await enterVR()) return;
+  // browsers usually want a user gesture first: any click / trigger on the page enters VR
+  const d = document.createElement('div'); d.id = 'tapvr';
+  d.textContent = 'Press the trigger (or click) to enter VR';
+  d.style.cssText = 'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:600 28px Segoe UI,Arial,sans-serif;color:#fff;background:rgba(15,20,28,.75);z-index:50;cursor:pointer';
+  document.body.appendChild(d);
+  const go = async () => { if (await enterVR()) { for (const ev of ['pointerdown', 'click', 'keydown']) window.removeEventListener(ev, go, true); } };
+  for (const ev of ['pointerdown', 'click', 'keydown']) window.addEventListener(ev, go, true);
+}
+renderer.xr.addEventListener('sessionend', () => { if (APP_MODE) { autoTried = false; setTimeout(autoEnter, 300); } });
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 init().catch((e) => { console.error(e); status('Error: ' + e.message + ' (run start.bat, do not double-click index.html)'); });
