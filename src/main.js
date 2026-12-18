@@ -478,12 +478,14 @@ function drawCard(P) {
     P.button(600, 990, 260, 80, 'Cancel', () => cancelCarry());
     return;
   }
+  if (it.kind === 'robot' && e.jobMsg) P.wrap(e.jobMsg, 40, 820, 820, { size: 26, color: e.jobErr ? '#ff8a80' : '#6ee7a0', maxLines: 2 });
   if (e === selected && mode === 'build') {
     const bx = [];
     bx.push(['Move', () => { startCarry(e); }]);
     bx.push(['Rotate 90°', () => rotateCarried(90)]);
     bx.push(['Copy', () => spawn(e.id)]);
     bx.push(['Delete', () => { removePlaced(e); saveLayout(); refreshMenu(); }]);
+    if (it.kind === 'robot' && !/turtlebot/.test(it.id)) bx.push([e.job ? '■ STOP' : '▶ START', () => { if (e.job) stopJob(e); else startJob(e); P.redraw(); }]);
     if (it.kind === 'robot') bx.push([e.anim ? 'Stop joints' : 'Move joints', () => { e.anim = !e.anim; if (!e.anim) resetJoints(e); P.redraw(); saveLayout(); }]);
     if (e === droneFrame && assemblyStatus().complete) bx.push(['TAKE OFF ▶', () => enterFlight()]);
     bx.forEach(([l, cb], i) => P.button(40 + (i % 3) * 280, 880 + Math.floor(i / 3) * 100, 260, 84, l, cb, { size: 26 }));
@@ -499,7 +501,116 @@ function homeAngle(id, j) {
   const a = fam ? HOME[fam][j.name] ?? 0 : 0;
   return THREE.MathUtils.clamp(a, j.lower ?? -10, j.upper ?? 10);
 }
-function setJoint(j, a) { j.obj.quaternion.copy(j.rest).multiply(new THREE.Quaternion().setFromAxisAngle(j.axisV, a)); }
+function setJoint(j, a) {
+  j.cur = a; j.obj.quaternion.copy(j.rest).multiply(new THREE.Quaternion().setFromAxisAngle(j.axisV, a)); }
+// ---------------------------------------------------------------- robot programs (Start = pick & place)
+const TIP_NAMES = ['L_tool0', 'L_fr3_hand_tcp', 'L_tool_frame', 'L_end_effector_link', 'L_flange'];
+function robotTip(e) {
+  if (!e.tip) e.tip = TIP_NAMES.map((n) => e.inner.getObjectByName(n)).find(Boolean) || e.joints[e.joints.length - 1].obj;
+  return e.tip;
+}
+function num(s) { const m = String(s || '').match(/[\d.]+/); return m ? parseFloat(m[0]) : null; }
+function entryMassKg(x) {
+  if (x.item.mass_g) return x.item.mass_g / 1000 + (x === droneFrame ? Object.values(x.slots).reduce((a, s) => a + (items[s.id].mass_g || 0), 0) / 1000 : 0);
+  const sz = x.item.size_m || [0.3, 0.3, 0.3];
+  return sz[0] * sz[1] * sz[2] * 150;   // furniture without a datasheet mass: ~150 kg/m3
+}
+const tmpQ = new THREE.Quaternion();
+function solveIK(e, target, q0) {
+  const J = e.joints.filter((j) => j.type !== 'prismatic' && !/finger/.test(j.name));
+  J.forEach((j, i) => setJoint(j, q0[i]));
+  const tip = robotTip(e);
+  const pv = new THREE.Vector3(), tp = new THREE.Vector3(), ax = new THREE.Vector3(), v1 = new THREE.Vector3(), v2 = new THREE.Vector3();
+  for (let it = 0; it < 80; it++) {
+    for (let k = J.length - 1; k >= 0; k--) {
+      const j = J[k];
+      e.group.updateMatrixWorld(true);
+      j.obj.getWorldPosition(pv); tip.getWorldPosition(tp);
+      ax.copy(j.axisV).applyQuaternion(j.obj.getWorldQuaternion(tmpQ)).normalize();
+      v1.subVectors(tp, pv).projectOnPlane(ax); v2.subVectors(target, pv).projectOnPlane(ax);
+      if (v1.lengthSq() < 1e-8 || v2.lengthSq() < 1e-8) continue;
+      let a = v1.angleTo(v2); if (v1.clone().cross(v2).dot(ax) < 0) a = -a;
+      const lo = j.lower ?? -Math.PI, hi = j.upper ?? Math.PI;
+      setJoint(j, THREE.MathUtils.clamp(j.cur + a * 0.8, lo, hi));
+    }
+    e.group.updateMatrixWorld(true);
+    if (tip.getWorldPosition(tp).distanceTo(target) < 0.004) break;
+  }
+  e.group.updateMatrixWorld(true);
+  return { q: J.map((j) => j.cur), err: tip.getWorldPosition(tp).distanceTo(target), J };
+}
+function startJob(e) {
+  e.anim = false; e.jobErr = false;
+  const reach = (num(e.item.specs.Reach) || 800) / 1000, payload = num(e.item.specs.Payload) || 1;
+  e.group.updateMatrixWorld(true);
+  const base = e.group.getWorldPosition(new THREE.Vector3());
+  const others = placed.filter((x) => x !== e && x.item.kind !== 'robot' && x.item.category !== 'Furniture');
+  if (!others.length) { e.jobErr = true; e.jobMsg = 'No object to pick. Put a part or module on a table near the robot.'; return refreshCard(); }
+  const info = others.map((x) => {
+    const bb = new THREE.Box3().setFromObject(x.group); const c = bb.getCenter(new THREE.Vector3());
+    return { x, top: new THREE.Vector3(c.x, bb.max.y, c.z), d: Math.hypot(c.x - base.x, c.z - base.z) };
+  }).sort((a, b) => a.d - b.d);
+  const o = info[0];
+  if (o.d > reach) { e.jobErr = true; e.jobMsg = `Out of reach: ${o.x.item.name} is ${(o.d * 1000).toFixed(0)} mm away, reach is ${(reach * 1000).toFixed(0)} mm.`; return refreshCard(); }
+  const m = entryMassKg(o.x);
+  if (m > payload) { e.jobErr = true; e.jobMsg = `Too heavy: ${o.x.item.name} ${m.toFixed(2)} kg > payload ${payload} kg.`; return refreshCard(); }
+  // place: same radius, swung 70 degrees around the robot, dropped onto whatever surface is there
+  const ang = 70 * Math.PI / 180, rel = o.top.clone().sub(base);
+  const place = base.clone().add(new THREE.Vector3(rel.x * Math.cos(ang) - rel.z * Math.sin(ang), 0, rel.x * Math.sin(ang) + rel.z * Math.cos(ang)));
+  tmpRay.set(place.clone().setY(o.top.y + 0.3), new THREE.Vector3(0, -1, 0)); tmpRay.far = 5;
+  const hit = tmpRay.intersectObjects(placementTargets(), true).find((h) => h.object.userData.entry !== e && h.object.userData.entry !== o.x);
+  place.y = hit ? hit.point.y : 0;
+  const h = o.top.y - (new THREE.Box3().setFromObject(o.x.group).min.y);
+  const pickTop = o.top.clone().add(new THREE.Vector3(0, 0.005, 0)), placeTop = place.clone().add(new THREE.Vector3(0, h + 0.005, 0));
+  const up = new THREE.Vector3(0, 0.15, 0);
+  const way = [[pickTop.clone().add(up)], [pickTop, 'grip'], [pickTop.clone().add(up)], [placeTop.clone().add(up)], [placeTop, 'release'], [placeTop.clone().add(up)], [null, 'home']];
+  const J0 = e.joints.filter((j) => j.type !== 'prismatic' && !/finger/.test(j.name));
+  const qNow = J0.map((j) => j.cur ?? j.home);
+  let q = qNow.slice(); const plan = [];
+  for (const [p, act] of way) {
+    if (!p) { plan.push({ q: J0.map((j) => j.home), act }); continue; }
+    const r = solveIK(e, p, q);
+    if (r.err > 0.03) { J0.forEach((j, i) => setJoint(j, qNow[i])); e.jobErr = true; e.jobMsg = `No joint solution for that spot (${(r.err * 1000).toFixed(0)} mm off). Move the object closer or higher.`; return refreshCard(); }
+    q = r.q; plan.push({ q, act });
+  }
+  J0.forEach((j, i) => setJoint(j, qNow[i]));
+  const big = reach > 1.5;
+  e.job = { plan, J: J0, i: 0, t: 0, from: qNow, obj: o.x, speed: big ? 0.9 : 1.6, t0: performance.now(), mass: m };
+  e.jobMsg = `Running: pick ${o.x.item.name} (${(m * 1000).toFixed(0)} g), reach ${(o.d * 1000).toFixed(0)}/${(reach * 1000).toFixed(0)} mm`;
+  refreshCard();
+}
+function stopJob(e) {
+  const jb = e.job; if (!jb) return;
+  if (jb.held) releaseObj(e, jb);
+  e.job = null; e.jobMsg = 'Stopped.'; e.jobErr = false; refreshCard();
+}
+function releaseObj(e, jb) {
+  const x = jb.obj; scene.attach(x.group);
+  const yaw = new THREE.Euler().setFromQuaternion(x.group.quaternion, 'YXZ').y;
+  x.group.quaternion.setFromEuler(new THREE.Euler(0, yaw, 0));
+  const p = x.group.position;
+  tmpRay.set(p.clone().add(new THREE.Vector3(0, 0.05, 0)), new THREE.Vector3(0, -1, 0)); tmpRay.far = 5;
+  const d = tmpRay.intersectObjects(placementTargets(), true).filter((h) => h.object.userData.entry !== x && h.object.userData.entry !== e);
+  p.y = d.length ? d[0].point.y : 0;
+  if (!placed.includes(x)) placed.push(x);
+  jb.held = false; saveLayout();
+}
+function updateJob(e, dt) {
+  const jb = e.job, seg = jb.plan[jb.i];
+  if (!jb.dur) { const dq = Math.max(...seg.q.map((v, k) => Math.abs(v - jb.from[k]))); jb.dur = Math.max(0.4, dq / jb.speed); }
+  jb.t += dt;
+  const u = Math.min(1, jb.t / jb.dur), s = u * u * (3 - 2 * u);
+  jb.J.forEach((j, k) => setJoint(j, jb.from[k] + (seg.q[k] - jb.from[k]) * s));
+  if (u < 1) return;
+  if (seg.act === 'grip') { const i = placed.indexOf(jb.obj); if (i >= 0) placed.splice(i, 1); robotTip(e).attach(jb.obj.group); jb.held = true; }
+  if (seg.act === 'release') releaseObj(e, jb);
+  jb.from = seg.q.slice(); jb.t = 0; jb.dur = 0; jb.i++;
+  if (jb.i >= jb.plan.length) {
+    const ct = (performance.now() - jb.t0) / 1000;
+    e.job = null; e.jobMsg = `Done: cycle ${ct.toFixed(1)} s. Press START to run again.`; refreshCard();
+  }
+}
+
 function resetJoints(e) { for (const j of e.joints || []) setJoint(j, j.home); }
 
 // ---------------------------------------------------------------- flight mode
@@ -986,6 +1097,7 @@ function update(dt, t) {
     }
   }
   // --- robots
+  for (const e of placed) if (e.job) updateJob(e, dt);
   for (const e of placed) if (e.anim && e.joints) {
     e.joints.forEach((j, i) => {
       if (j.type === 'prismatic') return;
@@ -1090,7 +1202,7 @@ renderer.setAnimationLoop(() => {
 
 // expose for tests
 window.__RC = THREE.Raycaster;
-window.__lab = { updateHeld, squeezeStart, squeezeEnd, pinMenu, currentStep, guide: () => guide,  hoverRay, clickRay, slotWorldPos, get droneFrame() { return droneFrame; }, get carry() { return carry; }, detachSlot, spawn, enterFlight, exitFlight, autoAssemble, ensureBench, placed, items: () => items, get quad() { return quad; }, get mode() { return mode; }, dropCarry, select, camera, rig, renderer, scene, keys, update, assemblyStatus, droneMass, hud: () => hud, menu: () => menu, card: () => card, setTab: (t) => { tab = t; menu.redraw(); }, setCam: (c) => { flightCam = c; } };
+window.__lab = { startJob,  updateHeld, squeezeStart, squeezeEnd, pinMenu, currentStep, guide: () => guide,  hoverRay, clickRay, slotWorldPos, get droneFrame() { return droneFrame; }, get carry() { return carry; }, detachSlot, spawn, enterFlight, exitFlight, autoAssemble, ensureBench, placed, items: () => items, get quad() { return quad; }, get mode() { return mode; }, dropCarry, select, camera, rig, renderer, scene, keys, update, assemblyStatus, droneMass, hud: () => hud, menu: () => menu, card: () => card, setTab: (t) => { tab = t; menu.redraw(); }, setCam: (c) => { flightCam = c; } };
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 init().catch((e) => { console.error(e); status('Error: ' + e.message + ' (run start.bat, do not double-click index.html)'); });

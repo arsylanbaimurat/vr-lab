@@ -19,6 +19,10 @@ VR CONTROLS
   Right trigger: press buttons / pick up / place. Menu and spec card sit on the left hand, Y hides them
   B: delete selected (in flight: reset), A: ARM/DISARM in flight, "Exit VR" button in the menu
 
+ROBOT PROGRAMS
+  Select an arm robot -> START. It picks the nearest part/module on the table and moves it 70 deg around itself,
+  respecting its datasheet reach and payload; otherwise the card shows the error (out of reach / too heavy / no pose).
+
 DRONE ASSEMBLY
   The Assembly guide panel (Drone tab) shows the build order step by step; yellow rings mark the next slots.
   Grab a part with grip, bring it to the ring: green ghost + buzz = right place, let go to fix it.
