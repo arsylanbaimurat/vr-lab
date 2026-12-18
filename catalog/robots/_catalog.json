@@ -1,0 +1,1908 @@
+[
+ {
+  "id": "kuka_kr6_r700_sixx",
+  "category": "Robots",
+  "name": "KUKA KR 6 R700 sixx (AGILUS)",
+  "kind": "robot",
+  "file": "robots/kuka_kr6_r700_sixx.glb",
+  "size_m": [
+   1.006,
+   0.508,
+   0.276
+  ],
+  "specs": {
+   "Payload": "6 kg",
+   "Reach": "706 mm",
+   "Axes": "6",
+   "Repeatability": "+-0.03 mm",
+   "Weight": "~50 kg",
+   "Note": "same family as the KUKA in room 0.0.01",
+   "Model source / licence": "Apache-2.0 (ros-industrial/kuka_experimental)"
+  },
+  "joints": [
+   {
+    "name": "joint_a1",
+    "node": "L_link_1",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "lower": -2.9671,
+    "upper": 2.9671
+   },
+   {
+    "name": "joint_a2",
+    "node": "L_link_2",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lower": -3.3161,
+    "upper": 0.7854
+   },
+   {
+    "name": "joint_a3",
+    "node": "L_link_3",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lower": -2.0944,
+    "upper": 2.7227
+   },
+   {
+    "name": "joint_a4",
+    "node": "L_link_4",
+    "type": "revolute",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "lower": -3.2289,
+    "upper": 3.2289
+   },
+   {
+    "name": "joint_a5",
+    "node": "L_link_5",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lower": -2.0944,
+    "upper": 2.0944
+   },
+   {
+    "name": "joint_a6",
+    "node": "L_link_6",
+    "type": "revolute",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "lower": -6.1087,
+    "upper": 6.1087
+   }
+  ],
+  "triangles": 44701
+ },
+ {
+  "id": "kuka_kr6_r900_sixx",
+  "category": "Robots",
+  "name": "KUKA KR 6 R900 sixx (AGILUS)",
+  "kind": "robot",
+  "file": "robots/kuka_kr6_r900_sixx.glb",
+  "size_m": [
+   1.201,
+   0.509,
+   0.276
+  ],
+  "specs": {
+   "Payload": "6 kg",
+   "Reach": "901 mm",
+   "Axes": "6",
+   "Repeatability": "+-0.03 mm",
+   "Weight": "~52 kg",
+   "Model source / licence": "Apache-2.0 (ros-industrial/kuka_experimental)"
+  },
+  "joints": [
+   {
+    "name": "joint_a1",
+    "node": "L_link_1",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "lower": -2.9671,
+    "upper": 2.9671
+   },
+   {
+    "name": "joint_a2",
+    "node": "L_link_2",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lower": -3.3161,
+    "upper": 0.7854
+   },
+   {
+    "name": "joint_a3",
+    "node": "L_link_3",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lower": -2.0944,
+    "upper": 2.7227
+   },
+   {
+    "name": "joint_a4",
+    "node": "L_link_4",
+    "type": "revolute",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "lower": -3.2289,
+    "upper": 3.2289
+   },
+   {
+    "name": "joint_a5",
+    "node": "L_link_5",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lower": -2.0944,
+    "upper": 2.0944
+   },
+   {
+    "name": "joint_a6",
+    "node": "L_link_6",
+    "type": "revolute",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "lower": -6.1087,
+    "upper": 6.1087
+   }
+  ],
+  "triangles": 36759
+ },
+ {
+  "id": "kuka_kr3_r540",
+  "category": "Robots",
+  "name": "KUKA KR 3 R540 (AGILUS)",
+  "kind": "robot",
+  "file": "robots/kuka_kr3_r540.glb",
+  "size_m": [
+   0.807,
+   0.421,
+   0.204
+  ],
+  "specs": {
+   "Payload": "3 kg",
+   "Reach": "541 mm",
+   "Axes": "6",
+   "Repeatability": "+-0.02 mm",
+   "Weight": "~26 kg",
+   "Model source / licence": "Apache-2.0 (ros-industrial/kuka_experimental)"
+  },
+  "joints": [
+   {
+    "name": "joint_a1",
+    "node": "L_link_1",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "lower": -2.9671,
+    "upper": 2.9671
+   },
+   {
+    "name": "joint_a2",
+    "node": "L_link_2",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lower": -2.9671,
+    "upper": 0.8727
+   },
+   {
+    "name": "joint_a3",
+    "node": "L_link_3",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lower": -1.9199,
+    "upper": 2.7053
+   },
+   {
+    "name": "joint_a4",
+    "node": "L_link_4",
+    "type": "revolute",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "lower": -3.0543,
+    "upper": 3.0543
+   },
+   {
+    "name": "joint_a5",
+    "node": "L_link_5",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lower": -2.0944,
+    "upper": 2.0944
+   },
+   {
+    "name": "joint_a6",
+    "node": "L_link_6",
+    "type": "revolute",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "lower": -6.1087,
+    "upper": 6.1087
+   }
+  ],
+  "triangles": 59993
+ },
+ {
+  "id": "kuka_kr10_r1100_sixx",
+  "category": "Robots",
+  "name": "KUKA KR 10 R1100 sixx",
+  "kind": "robot",
+  "file": "robots/kuka_kr10_r1100_sixx.glb",
+  "size_m": [
+   1.401,
+   0.522,
+   0.276
+  ],
+  "specs": {
+   "Payload": "10 kg",
+   "Reach": "1101 mm",
+   "Axes": "6",
+   "Repeatability": "+-0.03 mm",
+   "Model source / licence": "Apache-2.0 (ros-industrial/kuka_experimental)"
+  },
+  "joints": [
+   {
+    "name": "joint_a1",
+    "node": "L_link_1",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "lower": -2.9671,
+    "upper": 2.9671
+   },
+   {
+    "name": "joint_a2",
+    "node": "L_link_2",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lower": -3.3161,
+    "upper": 0.7854
+   },
+   {
+    "name": "joint_a3",
+    "node": "L_link_3",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lower": -2.0944,
+    "upper": 2.7227
+   },
+   {
+    "name": "joint_a4",
+    "node": "L_link_4",
+    "type": "revolute",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "lower": -3.2289,
+    "upper": 3.2289
+   },
+   {
+    "name": "joint_a5",
+    "node": "L_link_5",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lower": -2.0944,
+    "upper": 2.0944
+   },
+   {
+    "name": "joint_a6",
+    "node": "L_link_6",
+    "type": "revolute",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "lower": -6.1087,
+    "upper": 6.1087
+   }
+  ],
+  "triangles": 59781
+ },
+ {
+  "id": "kuka_kr16_2",
+  "category": "Robots",
+  "name": "KUKA KR 16-2",
+  "kind": "robot",
+  "file": "robots/kuka_kr16_2.glb",
+  "size_m": [
+   2.17,
+   0.846,
+   0.546
+  ],
+  "specs": {
+   "Payload": "16 kg",
+   "Reach": "1611 mm",
+   "Axes": "6",
+   "Repeatability": "+-0.05 mm",
+   "Weight": "235 kg",
+   "Model source / licence": "Apache-2.0 (ros-industrial/kuka_experimental)"
+  },
+  "joints": [
+   {
+    "name": "joint_a1",
+    "node": "L_link_1",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "lower": -3.2289,
+    "upper": 3.2289
+   },
+   {
+    "name": "joint_a2",
+    "node": "L_link_2",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lower": -2.7053,
+    "upper": 0.6109
+   },
+   {
+    "name": "joint_a3",
+    "node": "L_link_3",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lower": -2.2689,
+    "upper": 2.6878
+   },
+   {
+    "name": "joint_a4",
+    "node": "L_link_4",
+    "type": "revolute",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "lower": -6.1087,
+    "upper": 6.1087
+   },
+   {
+    "name": "joint_a5",
+    "node": "L_link_5",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lower": -2.2689,
+    "upper": 2.2689
+   },
+   {
+    "name": "joint_a6",
+    "node": "L_link_6",
+    "type": "revolute",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "lower": -6.1087,
+    "upper": 6.1087
+   }
+  ],
+  "triangles": 17748
+ },
+ {
+  "id": "kuka_kr120_r2500_pro",
+  "category": "Robots",
+  "name": "KUKA KR 120 R2500 pro",
+  "kind": "robot",
+  "file": "robots/kuka_kr120_r2500_pro.glb",
+  "size_m": [
+   3.345,
+   0.939,
+   0.843
+  ],
+  "specs": {
+   "Payload": "120 kg",
+   "Reach": "2496 mm",
+   "Axes": "6",
+   "Repeatability": "+-0.06 mm",
+   "Weight": "~1050 kg",
+   "Model source / licence": "Apache-2.0 (ros-industrial/kuka_experimental)"
+  },
+  "joints": [
+   {
+    "name": "joint_a1",
+    "node": "L_link_1",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "lower": -3.2289,
+    "upper": 3.2289
+   },
+   {
+    "name": "joint_a2",
+    "node": "L_link_2",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lower": -2.7053,
+    "upper": 0.6109
+   },
+   {
+    "name": "joint_a3",
+    "node": "L_link_3",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lower": -2.2689,
+    "upper": 2.6878
+   },
+   {
+    "name": "joint_a4",
+    "node": "L_link_4",
+    "type": "revolute",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "lower": -6.1087,
+    "upper": 6.1087
+   },
+   {
+    "name": "joint_a5",
+    "node": "L_link_5",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lower": -2.2689,
+    "upper": 2.2689
+   },
+   {
+    "name": "joint_a6",
+    "node": "L_link_6",
+    "type": "revolute",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "lower": -6.1087,
+    "upper": 6.1087
+   }
+  ],
+  "triangles": 59995
+ },
+ {
+  "id": "fanuc_lrmate200id",
+  "category": "Robots",
+  "name": "FANUC LR Mate 200iD",
+  "kind": "robot",
+  "file": "robots/fanuc_lrmate200id.glb",
+  "size_m": [
+   0.568,
+   0.759,
+   0.235
+  ],
+  "specs": {
+   "Payload": "7 kg",
+   "Reach": "717 mm",
+   "Axes": "6",
+   "Repeatability": "+-0.01 mm",
+   "Weight": "25 kg",
+   "Model source / licence": "BSD-3 (ros-industrial/fanuc)"
+  },
+  "joints": [
+   {
+    "name": "joint_1",
+    "node": "L_link_1",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -2.9671,
+    "upper": 2.9671
+   },
+   {
+    "name": "joint_2",
+    "node": "L_link_2",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lower": -1.7453,
+    "upper": 2.5307
+   },
+   {
+    "name": "joint_3",
+    "node": "L_link_3",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "lower": -1.2217,
+    "upper": 3.5779
+   },
+   {
+    "name": "joint_4",
+    "node": "L_link_4",
+    "type": "revolute",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "lower": -3.3161,
+    "upper": 3.3161
+   },
+   {
+    "name": "joint_5",
+    "node": "L_link_5",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "lower": -2.1817,
+    "upper": 2.1817
+   },
+   {
+    "name": "joint_6",
+    "node": "L_link_6",
+    "type": "revolute",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "lower": -6.2832,
+    "upper": 6.2832
+   }
+  ],
+  "triangles": 25132
+ },
+ {
+  "id": "fanuc_m10ia",
+  "category": "Robots",
+  "name": "FANUC M-10iA",
+  "kind": "robot",
+  "file": "robots/fanuc_m10ia.glb",
+  "size_m": [
+   1.032,
+   1.34,
+   0.408
+  ],
+  "specs": {
+   "Payload": "10 kg",
+   "Reach": "1420 mm",
+   "Axes": "6",
+   "Repeatability": "+-0.08 mm",
+   "Model source / licence": "BSD-3 (ros-industrial/fanuc)"
+  },
+  "joints": [
+   {
+    "name": "joint_1",
+    "node": "L_link_1",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -3.14,
+    "upper": 3.14
+   },
+   {
+    "name": "joint_2",
+    "node": "L_link_2",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lower": -1.57,
+    "upper": 2.79
+   },
+   {
+    "name": "joint_3",
+    "node": "L_link_3",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "lower": -3.14,
+    "upper": 4.61
+   },
+   {
+    "name": "joint_4",
+    "node": "L_link_4",
+    "type": "revolute",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "lower": -3.31,
+    "upper": 3.31
+   },
+   {
+    "name": "joint_5",
+    "node": "L_link_5",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "lower": -3.31,
+    "upper": 3.31
+   },
+   {
+    "name": "joint_6",
+    "node": "L_link_6",
+    "type": "revolute",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "lower": -6.28,
+    "upper": 6.28
+   }
+  ],
+  "triangles": 6934
+ },
+ {
+  "id": "fanuc_r2000ic_165f",
+  "category": "Robots",
+  "name": "FANUC R-2000iC/165F",
+  "kind": "robot",
+  "file": "robots/fanuc_r2000ic_165f.glb",
+  "size_m": [
+   2.25,
+   2.113,
+   0.708
+  ],
+  "specs": {
+   "Payload": "165 kg",
+   "Reach": "2655 mm",
+   "Axes": "6",
+   "Model source / licence": "BSD-3 (ros-industrial/fanuc)"
+  },
+  "joints": [
+   {
+    "name": "joint_1",
+    "node": "L_link_1",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -3.2289,
+    "upper": 3.2289
+   },
+   {
+    "name": "joint_2",
+    "node": "L_link_2",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lower": -1.0472,
+    "upper": 1.3265
+   },
+   {
+    "name": "joint_3",
+    "node": "L_link_3",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "lower": -2.3038,
+    "upper": 3.1416
+   },
+   {
+    "name": "joint_4",
+    "node": "L_link_4",
+    "type": "revolute",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "lower": -6.2832,
+    "upper": 6.2832
+   },
+   {
+    "name": "joint_5",
+    "node": "L_link_5",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "lower": -2.1817,
+    "upper": 2.1817
+   },
+   {
+    "name": "joint_6",
+    "node": "L_link_6",
+    "type": "revolute",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "lower": -6.2832,
+    "upper": 6.2832
+   }
+  ],
+  "triangles": 2836
+ },
+ {
+  "id": "ur3e",
+  "category": "Robots",
+  "name": "Universal Robots UR3e",
+  "kind": "robot",
+  "file": "robots/ur3e.glb",
+  "size_m": [
+   0.553,
+   0.21,
+   0.287
+  ],
+  "specs": {
+   "Payload": "3 kg",
+   "Reach": "500 mm",
+   "Axes": "6, +-360 deg",
+   "Repeatability": "+-0.03 mm",
+   "Weight": "11.2 kg",
+   "Model source / licence": "BSD-3 (UniversalRobots/Universal_Robots_ROS2_Description)"
+  },
+  "joints": [
+   {
+    "name": "shoulder_pan_joint",
+    "node": "L_shoulder_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -6.2832,
+    "upper": 6.2832
+   },
+   {
+    "name": "shoulder_lift_joint",
+    "node": "L_upper_arm_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -6.2832,
+    "upper": 6.2832
+   },
+   {
+    "name": "elbow_joint",
+    "node": "L_forearm_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -3.1416,
+    "upper": 3.1416
+   },
+   {
+    "name": "wrist_1_joint",
+    "node": "L_wrist_1_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -6.2832,
+    "upper": 6.2832
+   },
+   {
+    "name": "wrist_2_joint",
+    "node": "L_wrist_2_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -6.2832,
+    "upper": 6.2832
+   },
+   {
+    "name": "wrist_3_joint",
+    "node": "L_wrist_3_link",
+    "type": "continuous",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -3.1416,
+    "upper": 3.1416
+   }
+  ],
+  "triangles": 59996
+ },
+ {
+  "id": "ur5e",
+  "category": "Robots",
+  "name": "Universal Robots UR5e",
+  "kind": "robot",
+  "file": "robots/ur5e.glb",
+  "size_m": [
+   0.932,
+   0.234,
+   0.308
+  ],
+  "specs": {
+   "Payload": "5 kg",
+   "Reach": "850 mm",
+   "Axes": "6, +-360 deg",
+   "Repeatability": "+-0.03 mm",
+   "Weight": "20.6 kg",
+   "Model source / licence": "BSD-3 (UniversalRobots/Universal_Robots_ROS2_Description)"
+  },
+  "joints": [
+   {
+    "name": "shoulder_pan_joint",
+    "node": "L_shoulder_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -6.2832,
+    "upper": 6.2832
+   },
+   {
+    "name": "shoulder_lift_joint",
+    "node": "L_upper_arm_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -6.2832,
+    "upper": 6.2832
+   },
+   {
+    "name": "elbow_joint",
+    "node": "L_forearm_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -3.1416,
+    "upper": 3.1416
+   },
+   {
+    "name": "wrist_1_joint",
+    "node": "L_wrist_1_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -6.2832,
+    "upper": 6.2832
+   },
+   {
+    "name": "wrist_2_joint",
+    "node": "L_wrist_2_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -6.2832,
+    "upper": 6.2832
+   },
+   {
+    "name": "wrist_3_joint",
+    "node": "L_wrist_3_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -6.2832,
+    "upper": 6.2832
+   }
+  ],
+  "triangles": 59997
+ },
+ {
+  "id": "ur10e",
+  "category": "Robots",
+  "name": "Universal Robots UR10e",
+  "kind": "robot",
+  "file": "robots/ur10e.glb",
+  "size_m": [
+   1.326,
+   0.275,
+   0.386
+  ],
+  "specs": {
+   "Payload": "12.5 kg",
+   "Reach": "1300 mm",
+   "Axes": "6",
+   "Repeatability": "+-0.05 mm",
+   "Weight": "33.5 kg",
+   "Model source / licence": "BSD-3 (UniversalRobots/Universal_Robots_ROS2_Description)"
+  },
+  "joints": [
+   {
+    "name": "shoulder_pan_joint",
+    "node": "L_shoulder_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -6.2832,
+    "upper": 6.2832
+   },
+   {
+    "name": "shoulder_lift_joint",
+    "node": "L_upper_arm_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -6.2832,
+    "upper": 6.2832
+   },
+   {
+    "name": "elbow_joint",
+    "node": "L_forearm_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -3.1416,
+    "upper": 3.1416
+   },
+   {
+    "name": "wrist_1_joint",
+    "node": "L_wrist_1_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -6.2832,
+    "upper": 6.2832
+   },
+   {
+    "name": "wrist_2_joint",
+    "node": "L_wrist_2_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -6.2832,
+    "upper": 6.2832
+   },
+   {
+    "name": "wrist_3_joint",
+    "node": "L_wrist_3_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -6.2832,
+    "upper": 6.2832
+   }
+  ],
+  "triangles": 59995
+ },
+ {
+  "id": "ur20",
+  "category": "Robots",
+  "name": "Universal Robots UR20",
+  "kind": "robot",
+  "file": "robots/ur20.glb",
+  "size_m": [
+   1.765,
+   0.333,
+   0.477
+  ],
+  "specs": {
+   "Payload": "20 kg",
+   "Reach": "1750 mm",
+   "Axes": "6",
+   "Weight": "64 kg",
+   "Model source / licence": "BSD-3 (UniversalRobots/Universal_Robots_ROS2_Description)"
+  },
+  "joints": [
+   {
+    "name": "shoulder_pan_joint",
+    "node": "L_shoulder_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -6.2832,
+    "upper": 6.2832
+   },
+   {
+    "name": "shoulder_lift_joint",
+    "node": "L_upper_arm_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -6.2832,
+    "upper": 6.2832
+   },
+   {
+    "name": "elbow_joint",
+    "node": "L_forearm_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -3.1416,
+    "upper": 3.1416
+   },
+   {
+    "name": "wrist_1_joint",
+    "node": "L_wrist_1_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -6.2832,
+    "upper": 6.2832
+   },
+   {
+    "name": "wrist_2_joint",
+    "node": "L_wrist_2_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -6.2832,
+    "upper": 6.2832
+   },
+   {
+    "name": "wrist_3_joint",
+    "node": "L_wrist_3_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -6.2832,
+    "upper": 6.2832
+   }
+  ],
+  "triangles": 16987
+ },
+ {
+  "id": "franka_fr3",
+  "category": "Robots",
+  "name": "Franka Research 3",
+  "kind": "robot",
+  "file": "robots/franka_fr3.glb",
+  "size_m": [
+   0.325,
+   1.115,
+   0.264
+  ],
+  "specs": {
+   "Payload": "3 kg",
+   "Reach": "855 mm",
+   "Axes": "7 + gripper",
+   "Repeatability": "+-0.1 mm",
+   "Weight": "17.8 kg",
+   "Model source / licence": "Apache-2.0 (frankaemika/franka_description)"
+  },
+  "joints": [
+   {
+    "name": "fr3_joint1",
+    "node": "L_fr3_link1",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -2.9007,
+    "upper": 2.9007
+   },
+   {
+    "name": "fr3_joint2",
+    "node": "L_fr3_link2",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -1.8361,
+    "upper": 1.8361
+   },
+   {
+    "name": "fr3_joint3",
+    "node": "L_fr3_link3",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -2.9007,
+    "upper": 2.9007
+   },
+   {
+    "name": "fr3_joint4",
+    "node": "L_fr3_link4",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -3.077,
+    "upper": -0.1169
+   },
+   {
+    "name": "fr3_joint5",
+    "node": "L_fr3_link5",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -2.8763,
+    "upper": 2.8763
+   },
+   {
+    "name": "fr3_joint6",
+    "node": "L_fr3_link6",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": 0.4398,
+    "upper": 4.6216
+   },
+   {
+    "name": "fr3_joint7",
+    "node": "L_fr3_link7",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -3.0508,
+    "upper": 3.0508
+   },
+   {
+    "name": "fr3_finger_joint1",
+    "node": "L_fr3_leftfinger",
+    "type": "prismatic",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lower": 0.0,
+    "upper": 0.04
+   },
+   {
+    "name": "fr3_finger_joint2",
+    "node": "L_fr3_rightfinger",
+    "type": "prismatic",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lower": 0.0,
+    "upper": 0.04
+   }
+  ],
+  "triangles": 62236
+ },
+ {
+  "id": "kinova_gen3_lite",
+  "category": "Robots",
+  "name": "Kinova Gen3 lite",
+  "kind": "robot",
+  "file": "robots/kinova_gen3_lite.glb",
+  "size_m": [
+   0.13,
+   1.02,
+   0.177
+  ],
+  "specs": {
+   "Payload": "0.5 kg",
+   "Reach": "760 mm",
+   "Axes": "6 + gripper",
+   "Weight": "5.4 kg",
+   "Model source / licence": "BSD-3 (Kinovarobotics/ros2_kortex)"
+  },
+  "joints": [
+   {
+    "name": "joint_1",
+    "node": "L_shoulder_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -2.69,
+    "upper": 2.69
+   },
+   {
+    "name": "joint_2",
+    "node": "L_arm_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -2.69,
+    "upper": 2.69
+   },
+   {
+    "name": "joint_3",
+    "node": "L_forearm_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -2.69,
+    "upper": 2.69
+   },
+   {
+    "name": "joint_4",
+    "node": "L_lower_wrist_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -2.59,
+    "upper": 2.59
+   },
+   {
+    "name": "joint_5",
+    "node": "L_upper_wrist_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -2.57,
+    "upper": 2.57
+   },
+   {
+    "name": "joint_6",
+    "node": "L_end_effector_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -2.59,
+    "upper": 2.59
+   },
+   {
+    "name": "right_finger_bottom_joint",
+    "node": "L_right_finger_prox_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "lower": 0.0,
+    "upper": 0.85
+   },
+   {
+    "name": "right_finger_tip_joint",
+    "node": "L_right_finger_dist_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -0.5,
+    "upper": 0.21
+   },
+   {
+    "name": "left_finger_bottom_joint",
+    "node": "L_left_finger_prox_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": 0.0,
+    "upper": 0.85
+   },
+   {
+    "name": "left_finger_tip_joint",
+    "node": "L_left_finger_dist_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "lower": -0.5,
+    "upper": 0.21
+   }
+  ],
+  "triangles": 59989
+ },
+ {
+  "id": "turtlebot3_burger",
+  "category": "Robots",
+  "name": "TurtleBot3 Burger (mobile)",
+  "kind": "robot",
+  "file": "robots/turtlebot3_burger.glb",
+  "size_m": [
+   0.138,
+   0.192,
+   0.178
+  ],
+  "specs": {
+   "Type": "differential-drive mobile robot",
+   "Max speed": "0.22 m/s",
+   "Sensors": "360 deg LiDAR LDS",
+   "Compute": "Raspberry Pi + OpenCR",
+   "Weight": "1 kg",
+   "Model source / licence": "Apache-2.0 (ROBOTIS-GIT/turtlebot3)"
+  },
+  "joints": [
+   {
+    "name": "wheel_left_joint",
+    "node": "L_wheel_left_link",
+    "type": "continuous",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -3.1416,
+    "upper": 3.1416
+   },
+   {
+    "name": "wheel_right_joint",
+    "node": "L_wheel_right_link",
+    "type": "continuous",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -3.1416,
+    "upper": 3.1416
+   }
+  ],
+  "triangles": 59994
+ },
+ {
+  "id": "turtlebot3_waffle_pi",
+  "category": "Robots",
+  "name": "TurtleBot3 Waffle Pi (mobile)",
+  "kind": "robot",
+  "file": "robots/turtlebot3_waffle_pi.glb",
+  "size_m": [
+   0.275,
+   0.142,
+   0.306
+  ],
+  "specs": {
+   "Type": "differential-drive mobile robot",
+   "Max speed": "0.26 m/s",
+   "Payload": "30 kg",
+   "Sensors": "LiDAR + Pi camera",
+   "Weight": "1.8 kg",
+   "Model source / licence": "Apache-2.0 (ROBOTIS-GIT/turtlebot3)"
+  },
+  "joints": [
+   {
+    "name": "wheel_left_joint",
+    "node": "L_wheel_left_link",
+    "type": "continuous",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -3.1416,
+    "upper": 3.1416
+   },
+   {
+    "name": "wheel_right_joint",
+    "node": "L_wheel_right_link",
+    "type": "continuous",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -3.1416,
+    "upper": 3.1416
+   }
+  ],
+  "triangles": 59996
+ },
+ {
+  "id": "kuka_lbr_iiwa_14_r820",
+  "category": "Robots",
+  "name": "KUKA LBR iiwa 14 R820 (collaborative)",
+  "kind": "robot",
+  "file": "robots/kuka_lbr_iiwa_14_r820.glb",
+  "size_m": [
+   0.257,
+   1.306,
+   0.253
+  ],
+  "specs": {
+   "Payload": "14 kg",
+   "Reach": "820 mm",
+   "Axes": "7 (torque sensing)",
+   "Repeatability": "+-0.1 mm",
+   "Weight": "~30 kg",
+   "Model source / licence": "Apache-2.0 (ros-industrial/kuka_experimental)"
+  },
+  "joints": [
+   {
+    "name": "joint_a1",
+    "node": "L_link_1",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -2.9668,
+    "upper": 2.9668
+   },
+   {
+    "name": "joint_a2",
+    "node": "L_link_2",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lower": -2.0942,
+    "upper": 2.0942
+   },
+   {
+    "name": "joint_a3",
+    "node": "L_link_3",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -2.9668,
+    "upper": 2.9668
+   },
+   {
+    "name": "joint_a4",
+    "node": "L_link_4",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "lower": -2.0942,
+    "upper": 2.0942
+   },
+   {
+    "name": "joint_a5",
+    "node": "L_link_5",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -2.9668,
+    "upper": 2.9668
+   },
+   {
+    "name": "joint_a6",
+    "node": "L_link_6",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lower": -2.0942,
+    "upper": 2.0942
+   },
+   {
+    "name": "joint_a7",
+    "node": "L_link_7",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -3.0541,
+    "upper": 3.0541
+   }
+  ],
+  "triangles": 55678
+ },
+ {
+  "id": "fanuc_crx10ia_l",
+  "category": "Robots",
+  "name": "FANUC CRX-10iA/L (collaborative)",
+  "kind": "robot",
+  "file": "robots/fanuc_crx10ia_l.glb",
+  "size_m": [
+   0.799,
+   1.025,
+   0.393
+  ],
+  "specs": {
+   "Payload": "10 kg",
+   "Reach": "1418 mm",
+   "Axes": "6",
+   "Repeatability": "+-0.04 mm",
+   "Weight": "40 kg",
+   "Model source / licence": "BSD-3 (ros-industrial/fanuc)"
+  },
+  "joints": [
+   {
+    "name": "joint_1",
+    "node": "L_link_1",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -3.1416,
+    "upper": 3.1416
+   },
+   {
+    "name": "joint_2",
+    "node": "L_link_2",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lower": -3.1416,
+    "upper": 3.1416
+   },
+   {
+    "name": "joint_3",
+    "node": "L_link_3",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "lower": -4.7124,
+    "upper": 4.7124
+   },
+   {
+    "name": "joint_4",
+    "node": "L_link_4",
+    "type": "revolute",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "lower": -3.3161,
+    "upper": 3.3161
+   },
+   {
+    "name": "joint_5",
+    "node": "L_link_5",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "lower": -3.1416,
+    "upper": 3.1416
+   },
+   {
+    "name": "joint_6",
+    "node": "L_link_6",
+    "type": "revolute",
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "lower": -3.3161,
+    "upper": 3.3161
+   }
+  ],
+  "triangles": 24482
+ },
+ {
+  "id": "kinova_gen3_7dof",
+  "category": "Robots",
+  "name": "Kinova Gen3 (7 DoF)",
+  "kind": "robot",
+  "file": "robots/kinova_gen3_7dof.glb",
+  "size_m": [
+   0.093,
+   1.19,
+   0.126
+  ],
+  "specs": {
+   "Payload": "4 kg",
+   "Reach": "902 mm",
+   "Axes": "7 (infinite rotation)",
+   "Weight": "8.2 kg",
+   "Model source / licence": "BSD-3 (Kinovarobotics/ros2_kortex)"
+  },
+  "joints": [
+   {
+    "name": "joint_1",
+    "node": "L_shoulder_link",
+    "type": "continuous",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -3.1416,
+    "upper": 3.1416
+   },
+   {
+    "name": "joint_2",
+    "node": "L_half_arm_1_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -2.24,
+    "upper": 2.24
+   },
+   {
+    "name": "joint_3",
+    "node": "L_half_arm_2_link",
+    "type": "continuous",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -3.1416,
+    "upper": 3.1416
+   },
+   {
+    "name": "joint_4",
+    "node": "L_forearm_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -2.57,
+    "upper": 2.57
+   },
+   {
+    "name": "joint_5",
+    "node": "L_spherical_wrist_1_link",
+    "type": "continuous",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -3.1416,
+    "upper": 3.1416
+   },
+   {
+    "name": "joint_6",
+    "node": "L_spherical_wrist_2_link",
+    "type": "revolute",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -2.09,
+    "upper": 2.09
+   },
+   {
+    "name": "joint_7",
+    "node": "L_bracelet_link",
+    "type": "continuous",
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lower": -3.1416,
+    "upper": 3.1416
+   }
+  ],
+  "triangles": 59993
+ }
+]

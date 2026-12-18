@@ -1,0 +1,3114 @@
+{
+ "version": 1,
+ "units": "metres, Z up in Blender = Y up in glTF",
+ "items": [
+  {
+   "id": "frame_source_one_v6",
+   "category": "Drone parts (ArduDrone QUAD)",
+   "name": "TBS Source One V6 5\" frame",
+   "kind": "frame",
+   "file": "drone/frame_source_one_v6.glb",
+   "size_m": [
+    0.2198,
+    0.1902,
+    0.0377
+   ],
+   "mass_g": 136.5,
+   "specs": {
+    "Wheelbase": "226 mm",
+    "Arms": "6 mm carbon, true-X",
+    "Stack mounts": "30.5x30.5 and 20x20",
+    "Plates": "2 mm top/bottom",
+    "Max prop": "5.1\"",
+    "Source": "TBS spec, rotorama"
+   },
+   "slots": {
+    "FRAME": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "sim": {}
+  },
+  {
+   "id": "motor_xing2_2207_1855kv",
+   "category": "Drone parts (ArduDrone QUAD)",
+   "name": "iFlight XING2 2207 1855KV",
+   "kind": "motor",
+   "file": "drone/motor_xing2_2207_1855kv.glb",
+   "size_m": [
+    0.0877,
+    0.0964,
+    0.0401
+   ],
+   "mass_g": 30.5,
+   "specs": {
+    "KV": "1855 KV",
+    "Cells": "6S",
+    "Stator": "22x07 mm",
+    "Shaft": "M5",
+    "Mount": "16x16 M3",
+    "Max thrust (5\", 6S)": "~1.45 kgf",
+    "Weight": "30.5 g incl. 16 cm wires"
+   },
+   "slots": {
+    "M1": [
+     -0.06389,
+     -0.04465,
+     -0.00165
+    ],
+    "M2": [
+     0.06389,
+     0.04465,
+     -0.00165
+    ],
+    "M3": [
+     0.06387,
+     -0.04465,
+     -0.00165
+    ],
+    "M4": [
+     -0.06387,
+     0.04465,
+     -0.00165
+    ]
+   },
+   "sim": {
+    "kv": 1855,
+    "max_thrust_n": 14.2,
+    "max_current_a": 45
+   }
+  },
+  {
+   "id": "prop_gemfan_51433_ccw",
+   "category": "Drone parts (ArduDrone QUAD)",
+   "name": "Gemfan Hurricane 51433-3 (CCW)",
+   "kind": "prop",
+   "file": "drone/prop_gemfan_51433_ccw.glb",
+   "size_m": [
+    0.1199,
+    0.1103,
+    0.0117
+   ],
+   "mass_g": 4.8,
+   "specs": {
+    "Size": "5.1 x 4.33 in, 3 blades",
+    "Hub": "M5, 12.5 mm",
+    "Direction": "CCW (M1, M2)",
+    "Weight": "3.8 g + M5 nut"
+   },
+   "slots": {
+    "P1": [
+     -0.0935,
+     -0.06384,
+     0.02528
+    ],
+    "P2": [
+     0.10244,
+     0.06884,
+     0.02528
+    ]
+   },
+   "sim": {
+    "dir": "CCW",
+    "diameter_m": 0.13
+   }
+  },
+  {
+   "id": "prop_gemfan_51433_cw",
+   "category": "Drone parts (ArduDrone QUAD)",
+   "name": "Gemfan Hurricane 51433-3 (CW)",
+   "kind": "prop",
+   "file": "drone/prop_gemfan_51433_cw.glb",
+   "size_m": [
+    0.1342,
+    0.1266,
+    0.0117
+   ],
+   "mass_g": 4.8,
+   "specs": {
+    "Size": "5.1 x 4.33 in, 3 blades",
+    "Hub": "M5, 12.5 mm",
+    "Direction": "CW (M3, M4)",
+    "Weight": "3.8 g + M5 nut"
+   },
+   "slots": {
+    "P3": [
+     0.08641,
+     -0.08932,
+     0.02528
+    ],
+    "P4": [
+     -0.08277,
+     0.08689,
+     0.02528
+    ]
+   },
+   "sim": {
+    "dir": "CW",
+    "diameter_m": 0.13
+   }
+  },
+  {
+   "id": "esc_thobby_f55a_proii",
+   "category": "Drone parts (ArduDrone QUAD)",
+   "name": "T-Hobby F55A PROII 6S 4in1 ESC",
+   "kind": "esc",
+   "file": "drone/esc_thobby_f55a_proii.glb",
+   "size_m": [
+    0.0447,
+    0.0859,
+    0.0193
+   ],
+   "mass_g": 20.0,
+   "specs": {
+    "Current": "55 A cont. per motor",
+    "Cells": "3-6S",
+    "Firmware": "AM32",
+    "Protocol": "DShot300/600",
+    "Mount": "30.5x30.5",
+    "FC plug": "10-pin SH (needs 10->8 cable for Matek)",
+    "Telemetry": "ESC TLM to FC RX8"
+   },
+   "slots": {
+    "ESC": [
+     0.0,
+     0.01313,
+     0.00815
+    ]
+   },
+   "sim": {
+    "max_current_a": 55
+   }
+  },
+  {
+   "id": "fc_matek_h743_slim_v3",
+   "category": "Drone parts (ArduDrone QUAD)",
+   "name": "Matek H743-SLIM V3 flight controller",
+   "kind": "fc",
+   "file": "drone/fc_matek_h743_slim_v3.glb",
+   "size_m": [
+    0.0371,
+    0.0367,
+    0.0074
+   ],
+   "mass_g": 7.0,
+   "specs": {
+    "MCU": "STM32H743 480 MHz",
+    "IMU": "ICM42688-P + ICM42605",
+    "Baro": "DPS310",
+    "Firmware": "ArduPilot (MatekH743)",
+    "UARTs": "7",
+    "Mount": "30.5x30.5",
+    "Note": "discontinued 2026-12, replacement MicoAir H743 V2"
+   },
+   "slots": {
+    "FC": [
+     0.00017,
+     0.0,
+     0.01935
+    ]
+   },
+   "sim": {}
+  },
+  {
+   "id": "battery_cnhl_1300_6s",
+   "category": "Drone parts (ArduDrone QUAD)",
+   "name": "CNHL Black 1300 mAh 6S 130C LiPo",
+   "kind": "battery",
+   "file": "drone/battery_cnhl_1300_6s.glb",
+   "size_m": [
+    0.0366,
+    0.1358,
+    0.0579
+   ],
+   "mass_g": 230.0,
+   "specs": {
+    "Capacity": "1300 mAh",
+    "Voltage": "22.2 V nominal (25.2 V full)",
+    "C rating": "130C",
+    "Plug": "XT60",
+    "Size": "77x33x48 mm",
+    "Weight": "223 g + 7 g strap"
+   },
+   "slots": {
+    "BAT": [
+     -0.00052,
+     0.03221,
+     0.029
+    ]
+   },
+   "sim": {
+    "cells": 6,
+    "capacity_mah": 1300,
+    "v_full": 25.2,
+    "v_empty": 19.8
+   }
+  },
+  {
+   "id": "gps_hglrc_m100_5883",
+   "category": "Drone parts (ArduDrone QUAD)",
+   "name": "HGLRC M100-5883 GPS + compass on 70 mm mast",
+   "kind": "gps",
+   "file": "drone/gps_hglrc_m100_5883.glb",
+   "size_m": [
+    0.03,
+    0.0225,
+    0.0891
+   ],
+   "mass_g": 17.2,
+   "specs": {
+    "GNSS": "u-blox M10, 4 constellations",
+    "Compass": "QMC5883",
+    "Size": "21x21x8 mm",
+    "Port": "UART + I2C (6-pin)",
+    "Mast": "70 mm PETG"
+   },
+   "slots": {
+    "GPS": [
+     0.0,
+     0.08286,
+     0.021
+    ]
+   },
+   "sim": {}
+  },
+  {
+   "id": "rx_elrs_betafpv_nano_868",
+   "category": "Drone parts (ArduDrone QUAD)",
+   "name": "BetaFPV ELRS Nano 868 MHz receiver",
+   "kind": "rx",
+   "file": "drone/rx_elrs_betafpv_nano_868.glb",
+   "size_m": [
+    0.0382,
+    0.0466,
+    0.0521
+   ],
+   "mass_g": 3.0,
+   "specs": {
+    "Link": "ExpressLRS 868 MHz",
+    "Weight": "0.7 g (+ T antenna)",
+    "Port": "CRSF on UART6",
+    "Pairs with": "BetaFPV Nano TX"
+   },
+   "slots": {
+    "RX": [
+     0.02588,
+     0.03741,
+     -0.01604
+    ]
+   },
+   "sim": {}
+  },
+  {
+   "id": "telemetry_holybro_sik_v3_433",
+   "category": "Drone parts (ArduDrone QUAD)",
+   "name": "Holybro SiK V3 433 MHz telemetry (air)",
+   "kind": "telemetry",
+   "file": "drone/telemetry_holybro_sik_v3_433.glb",
+   "size_m": [
+    0.0216,
+    0.1,
+    0.1068
+   ],
+   "mass_g": 35.0,
+   "specs": {
+    "Band": "433 MHz",
+    "Range": ">300 m (spec)",
+    "Port": "MAVLink on USART1",
+    "Rate": "57600 baud"
+   },
+   "slots": {
+    "TLM": [
+     -0.00082,
+     -0.06575,
+     0.0001
+    ]
+   },
+   "sim": {}
+  },
+  {
+   "id": "companion_pi_zero_2w",
+   "category": "Drone parts (ArduDrone QUAD)",
+   "name": "Raspberry Pi Zero 2 W companion",
+   "kind": "companion",
+   "file": "drone/companion_pi_zero_2w.glb",
+   "size_m": [
+    0.068,
+    0.0313,
+    0.0166
+   ],
+   "mass_g": 19.8,
+   "specs": {
+    "CPU": "4x Cortex-A53 1 GHz",
+    "RAM": "512 MB",
+    "Wi-Fi": "2.4 GHz",
+    "Role": "mavlink-router -> laptop (Digital Twin)",
+    "Storage": "32 GB microSD"
+   },
+   "slots": {
+    "PI": [
+     -0.001,
+     0.05483,
+     -0.0066
+    ]
+   },
+   "sim": {}
+  },
+  {
+   "id": "dcdc_5v_5a",
+   "category": "Drone parts (ArduDrone QUAD)",
+   "name": "DC-DC 10-30 V -> 5 V 5 A (HESTORE)",
+   "kind": "power",
+   "file": "drone/dcdc_5v_5a.glb",
+   "size_m": [
+    0.063,
+    0.059,
+    0.02
+   ],
+   "mass_g": 80.0,
+   "specs": {
+    "Input": "10-30 V",
+    "Output": "5 V 5 A",
+    "Use": "Pi supply",
+    "Size": "63x53x20 mm"
+   },
+   "slots": {
+    "DCDC": [
+     0.0,
+     0.00301,
+     -0.02401
+    ]
+   },
+   "sim": {}
+  },
+  {
+   "id": "flow_matek_3901_l0x",
+   "category": "Drone parts (ArduDrone QUAD)",
+   "name": "Matek 3901-L0X optical flow + lidar",
+   "kind": "sensor",
+   "file": "drone/flow_matek_3901_l0x.glb",
+   "size_m": [
+    0.041,
+    0.0238,
+    0.0174
+   ],
+   "mass_g": 4.5,
+   "specs": {
+    "Flow": "PMW3901",
+    "Lidar": "VL53L0X up to 2 m",
+    "Port": "MSP on UART",
+    "Note": "discontinued, replacement MicoAir MTF-01"
+   },
+   "slots": {
+    "FLOW": [
+     0.0,
+     -0.0608,
+     -0.0104
+    ]
+   },
+   "sim": {}
+  },
+  {
+   "id": "power_xt60_pigtail",
+   "category": "Drone parts (ArduDrone QUAD)",
+   "name": "AMASS XT60 pigtail 14AWG",
+   "kind": "power",
+   "file": "drone/power_xt60_pigtail.glb",
+   "size_m": [
+    0.0156,
+    0.0805,
+    0.0243
+   ],
+   "mass_g": 9.0,
+   "specs": {
+    "Wire": "14 AWG silicone, 10 cm",
+    "Plug": "XT60 male"
+   },
+   "slots": {
+    "XT60": [
+     0.0,
+     0.05988,
+     0.01016
+    ]
+   },
+   "sim": {}
+  },
+  {
+   "id": "workbench_black",
+   "category": "Furniture",
+   "name": "Black workbench 1.6 m",
+   "kind": "furniture",
+   "file": "furniture/workbench_black.glb",
+   "size_m": [
+    0.78,
+    1.6,
+    0.9
+   ],
+   "specs": {
+    "Size (W x D x H)": "0.78 m x 1.60 m x 0.90 m"
+   }
+  },
+  {
+   "id": "chair_blue",
+   "category": "Furniture",
+   "name": "Stacking chair (blue)",
+   "kind": "furniture",
+   "file": "furniture/chair_blue.glb",
+   "size_m": [
+    0.44,
+    0.44,
+    0.88
+   ],
+   "specs": {
+    "Size (W x D x H)": "0.44 m x 0.44 m x 0.88 m"
+   }
+  },
+  {
+   "id": "chair_black",
+   "category": "Furniture",
+   "name": "Stacking chair (black)",
+   "kind": "furniture",
+   "file": "furniture/chair_black.glb",
+   "size_m": [
+    0.482,
+    0.482,
+    0.88
+   ],
+   "specs": {
+    "Size (W x D x H)": "0.48 m x 0.48 m x 0.88 m"
+   }
+  },
+  {
+   "id": "rack_blue_bins",
+   "category": "Furniture",
+   "name": "Black rack with blue bins",
+   "kind": "furniture",
+   "file": "furniture/rack_blue_bins.glb",
+   "size_m": [
+    1.0,
+    0.45,
+    1.9
+   ],
+   "specs": {
+    "Size (W x D x H)": "1.00 m x 0.45 m x 1.90 m"
+   }
+  },
+  {
+   "id": "ladder_alu",
+   "category": "Furniture",
+   "name": "Aluminium ladder",
+   "kind": "furniture",
+   "file": "furniture/ladder_alu.glb",
+   "size_m": [
+    0.45,
+    0.07,
+    2.1
+   ],
+   "specs": {
+    "Size (W x D x H)": "0.45 m x 0.07 m x 2.10 m"
+   }
+  },
+  {
+   "id": "table_white",
+   "category": "Furniture",
+   "name": "White table 1.65 x 0.8 m",
+   "kind": "furniture",
+   "file": "furniture/table_white.glb",
+   "size_m": [
+    1.65,
+    0.8,
+    0.75
+   ],
+   "specs": {
+    "Size (W x D x H)": "1.65 m x 0.80 m x 0.75 m"
+   }
+  },
+  {
+   "id": "desk_black",
+   "category": "Furniture",
+   "name": "Black desk",
+   "kind": "furniture",
+   "file": "furniture/desk_black.glb",
+   "size_m": [
+    0.75,
+    1.5,
+    0.75
+   ],
+   "specs": {
+    "Size (W x D x H)": "0.75 m x 1.50 m x 0.75 m"
+   }
+  },
+  {
+   "id": "table_parts_wood",
+   "category": "Furniture",
+   "name": "Wooden parts table",
+   "kind": "furniture",
+   "file": "furniture/table_parts_wood.glb",
+   "size_m": [
+    1.0,
+    0.73,
+    0.85
+   ],
+   "specs": {
+    "Size (W x D x H)": "1.00 m x 0.73 m x 0.85 m"
+   }
+  },
+  {
+   "id": "sink",
+   "category": "Furniture",
+   "name": "Sink with boiler",
+   "kind": "furniture",
+   "file": "furniture/sink.glb",
+   "size_m": [
+    0.7,
+    0.43,
+    0.7
+   ],
+   "specs": {
+    "Size (W x D x H)": "0.70 m x 0.43 m x 0.70 m"
+   }
+  },
+  {
+   "id": "cabinet_tall_brown",
+   "category": "Furniture",
+   "name": "Tall cabinet (brown)",
+   "kind": "furniture",
+   "file": "furniture/cabinet_tall_brown.glb",
+   "size_m": [
+    0.56,
+    0.61,
+    2.06
+   ],
+   "specs": {
+    "Size (W x D x H)": "0.56 m x 0.61 m x 2.06 m"
+   }
+  },
+  {
+   "id": "kuka_cart_robot",
+   "category": "Furniture",
+   "name": "KUKA robot on orange cart",
+   "kind": "furniture",
+   "file": "furniture/kuka_cart_robot.glb",
+   "size_m": [
+    1.2,
+    1.03,
+    1.7
+   ],
+   "specs": {
+    "Size (W x D x H)": "1.20 m x 1.03 m x 1.70 m"
+   }
+  },
+  {
+   "id": "car_wheel",
+   "category": "Furniture",
+   "name": "Car wheel",
+   "kind": "furniture",
+   "file": "furniture/car_wheel.glb",
+   "size_m": [
+    0.2,
+    0.64,
+    0.64
+   ],
+   "specs": {
+    "Size (W x D x H)": "0.20 m x 0.64 m x 0.64 m"
+   }
+  },
+  {
+   "id": "control_cabinet_grey",
+   "category": "Furniture",
+   "name": "Grey control cabinet on pallet",
+   "kind": "furniture",
+   "file": "furniture/control_cabinet_grey.glb",
+   "size_m": [
+    0.8,
+    0.8,
+    1.5
+   ],
+   "specs": {
+    "Size (W x D x H)": "0.80 m x 0.80 m x 1.50 m"
+   }
+  },
+  {
+   "id": "bench_cabinet_wood",
+   "category": "Furniture",
+   "name": "Bamboo bench cabinet with cushion",
+   "kind": "furniture",
+   "file": "furniture/bench_cabinet_wood.glb",
+   "size_m": [
+    0.465,
+    0.92,
+    0.5
+   ],
+   "specs": {
+    "Size (W x D x H)": "0.47 m x 0.92 m x 0.50 m"
+   }
+  },
+  {
+   "id": "cabinet_low_white",
+   "category": "Furniture",
+   "name": "Low white cabinets",
+   "kind": "furniture",
+   "file": "furniture/cabinet_low_white.glb",
+   "size_m": [
+    0.6,
+    1.79,
+    1.33
+   ],
+   "specs": {
+    "Size (W x D x H)": "0.60 m x 1.79 m x 1.33 m"
+   }
+  },
+  {
+   "id": "cabinet_tall_white",
+   "category": "Furniture",
+   "name": "Tall white cabinet",
+   "kind": "furniture",
+   "file": "furniture/cabinet_tall_white.glb",
+   "size_m": [
+    0.68,
+    0.38,
+    2.4
+   ],
+   "specs": {
+    "Size (W x D x H)": "0.68 m x 0.38 m x 2.40 m"
+   }
+  },
+  {
+   "id": "fire_extinguisher",
+   "category": "Furniture",
+   "name": "Fire extinguisher",
+   "kind": "furniture",
+   "file": "furniture/fire_extinguisher.glb",
+   "size_m": [
+    0.16,
+    0.16,
+    0.5
+   ],
+   "specs": {
+    "Size (W x D x H)": "0.16 m x 0.16 m x 0.50 m"
+   }
+  },
+  {
+   "id": "alu_profile_frame",
+   "category": "Furniture",
+   "name": "Aluminium profile frame",
+   "kind": "furniture",
+   "file": "furniture/alu_profile_frame.glb",
+   "size_m": [
+    0.945,
+    0.745,
+    2.0
+   ],
+   "specs": {
+    "Size (W x D x H)": "0.94 m x 0.74 m x 2.00 m"
+   }
+  },
+  {
+   "id": "boxes_cardboard",
+   "category": "Furniture",
+   "name": "Cardboard boxes",
+   "kind": "furniture",
+   "file": "furniture/boxes_cardboard.glb",
+   "size_m": [
+    0.65,
+    0.55,
+    0.85
+   ],
+   "specs": {
+    "Size (W x D x H)": "0.65 m x 0.55 m x 0.85 m"
+   }
+  },
+  {
+   "id": "storage_cube_black",
+   "category": "Furniture",
+   "name": "Black storage cube",
+   "kind": "furniture",
+   "file": "furniture/storage_cube_black.glb",
+   "size_m": [
+    0.55,
+    0.55,
+    0.55
+   ],
+   "specs": {
+    "Size (W x D x H)": "0.55 m x 0.55 m x 0.55 m"
+   }
+  },
+  {
+   "id": "drawers_mobile",
+   "category": "Furniture",
+   "name": "Mobile drawer unit",
+   "kind": "furniture",
+   "file": "furniture/drawers_mobile.glb",
+   "size_m": [
+    0.45,
+    0.55,
+    0.6
+   ],
+   "specs": {
+    "Size (W x D x H)": "0.45 m x 0.55 m x 0.60 m"
+   }
+  },
+  {
+   "id": "monitor",
+   "category": "Furniture",
+   "name": "Monitor on stand",
+   "kind": "furniture",
+   "file": "furniture/monitor.glb",
+   "size_m": [
+    0.08,
+    0.56,
+    0.5
+   ],
+   "specs": {
+    "Size (W x D x H)": "0.08 m x 0.56 m x 0.50 m"
+   }
+  },
+  {
+   "id": "arduino_uno_r3",
+   "category": "Electronics (Arduino & maker)",
+   "name": "Arduino Uno R3",
+   "kind": "electronics",
+   "file": "electronics/arduino_uno_r3.glb",
+   "size_m": [
+    0.071,
+    0.0534,
+    0.0126
+   ],
+   "mass_g": 25,
+   "specs": {
+    "MCU": "ATmega328P 16 MHz",
+    "Flash / RAM": "32 KB / 2 KB",
+    "Digital I/O": "14 (6 PWM)",
+    "Analog in": "6",
+    "Operating V": "5 V (input 7-12 V)",
+    "USB": "USB-B",
+    "Size": "68.6 x 53.4 mm"
+   }
+  },
+  {
+   "id": "arduino_nano",
+   "category": "Electronics (Arduino & maker)",
+   "name": "Arduino Nano (ATmega328P)",
+   "kind": "electronics",
+   "file": "electronics/arduino_nano.glb",
+   "size_m": [
+    0.0455,
+    0.018,
+    0.0141
+   ],
+   "mass_g": 7,
+   "specs": {
+    "MCU": "ATmega328P 16 MHz",
+    "Digital I/O": "22 (6 PWM)",
+    "Analog in": "8",
+    "Operating V": "5 V",
+    "USB": "Mini-USB / USB-C (clones)",
+    "Size": "45 x 18 mm",
+    "Pins": "2 x 15, 2.54 mm"
+   }
+  },
+  {
+   "id": "arduino_mega_2560",
+   "category": "Electronics (Arduino & maker)",
+   "name": "Arduino Mega 2560 R3",
+   "kind": "electronics",
+   "file": "electronics/arduino_mega_2560.glb",
+   "size_m": [
+    0.1036,
+    0.0533,
+    0.0126
+   ],
+   "mass_g": 37,
+   "specs": {
+    "MCU": "ATmega2560 16 MHz",
+    "Flash / RAM": "256 KB / 8 KB",
+    "Digital I/O": "54 (15 PWM)",
+    "Analog in": "16",
+    "UARTs": "4",
+    "Size": "101.6 x 53.3 mm"
+   }
+  },
+  {
+   "id": "esp32_devkitc",
+   "category": "Electronics (Arduino & maker)",
+   "name": "ESP32 DevKitC (WROOM-32)",
+   "kind": "electronics",
+   "file": "electronics/esp32_devkitc.glb",
+   "size_m": [
+    0.0567,
+    0.028,
+    0.0132
+   ],
+   "mass_g": 9,
+   "specs": {
+    "MCU": "ESP32 dual-core 240 MHz",
+    "Wi-Fi / BT": "802.11 b/g/n, BT 4.2 + BLE",
+    "Flash": "4 MB",
+    "GPIO": "34",
+    "Operating V": "3.3 V (USB 5 V)",
+    "Size": "54.4 x 28 mm"
+   }
+  },
+  {
+   "id": "raspberry_pi_pico",
+   "category": "Electronics (Arduino & maker)",
+   "name": "Raspberry Pi Pico (RP2040)",
+   "kind": "electronics",
+   "file": "electronics/raspberry_pi_pico.glb",
+   "size_m": [
+    0.0512,
+    0.021,
+    0.0121
+   ],
+   "mass_g": 3,
+   "specs": {
+    "MCU": "RP2040 dual Cortex-M0+ 133 MHz",
+    "RAM / Flash": "264 KB / 2 MB",
+    "GPIO": "26",
+    "PIO": "8 state machines",
+    "Size": "51 x 21 mm"
+   }
+  },
+  {
+   "id": "breadboard_830",
+   "category": "Electronics (Arduino & maker)",
+   "name": "Breadboard 830 tie-points",
+   "kind": "electronics",
+   "file": "electronics/breadboard_830.glb",
+   "size_m": [
+    0.1651,
+    0.0546,
+    0.0085
+   ],
+   "mass_g": 85,
+   "specs": {
+    "Tie points": "830 (630 + 200 rails)",
+    "Pitch": "2.54 mm",
+    "Wire": "20-29 AWG",
+    "Size": "165 x 55 x 8.5 mm"
+   }
+  },
+  {
+   "id": "hc_sr04",
+   "category": "Electronics (Arduino & maker)",
+   "name": "HC-SR04 ultrasonic distance sensor",
+   "kind": "electronics",
+   "file": "electronics/hc_sr04.glb",
+   "size_m": [
+    0.045,
+    0.0203,
+    0.0221
+   ],
+   "mass_g": 8.5,
+   "specs": {
+    "Range": "2-400 cm",
+    "Accuracy": "3 mm",
+    "Angle": "15 deg",
+    "Supply": "5 V, 15 mA",
+    "Pins": "VCC TRIG ECHO GND"
+   }
+  },
+  {
+   "id": "mpu6050_gy521",
+   "category": "Electronics (Arduino & maker)",
+   "name": "MPU-6050 IMU (GY-521)",
+   "kind": "electronics",
+   "file": "electronics/mpu6050_gy521.glb",
+   "size_m": [
+    0.021,
+    0.016,
+    0.011
+   ],
+   "mass_g": 2,
+   "specs": {
+    "Sensors": "3-axis gyro + 3-axis accel",
+    "Gyro range": "+-250..2000 deg/s",
+    "Accel range": "+-2..16 g",
+    "Interface": "I2C 0x68",
+    "Supply": "3.3-5 V"
+   }
+  },
+  {
+   "id": "bmp280",
+   "category": "Electronics (Arduino & maker)",
+   "name": "BMP280 barometer",
+   "kind": "electronics",
+   "file": "electronics/bmp280.glb",
+   "size_m": [
+    0.013,
+    0.01,
+    0.0104
+   ],
+   "mass_g": 1,
+   "specs": {
+    "Pressure": "300-1100 hPa",
+    "Altitude resolution": "~0.16 m",
+    "Interface": "I2C / SPI",
+    "Supply": "3.3 V"
+   }
+  },
+  {
+   "id": "l298n_motor_driver",
+   "category": "Electronics (Arduino & maker)",
+   "name": "L298N dual H-bridge motor driver",
+   "kind": "electronics",
+   "file": "electronics/l298n_motor_driver.glb",
+   "size_m": [
+    0.043,
+    0.043,
+    0.0266
+   ],
+   "mass_g": 26,
+   "specs": {
+    "Channels": "2 DC or 1 stepper",
+    "Current": "2 A per channel",
+    "Motor V": "5-35 V",
+    "Logic": "5 V (onboard regulator)"
+   }
+  },
+  {
+   "id": "servo_sg90",
+   "category": "Electronics (Arduino & maker)",
+   "name": "SG90 micro servo",
+   "kind": "electronics",
+   "file": "electronics/servo_sg90.glb",
+   "size_m": [
+    0.0322,
+    0.0122,
+    0.031
+   ],
+   "mass_g": 9,
+   "specs": {
+    "Torque": "1.8 kgf*cm @ 4.8 V",
+    "Speed": "0.1 s / 60 deg",
+    "Rotation": "180 deg",
+    "Signal": "PWM 50 Hz, 1-2 ms"
+   }
+  },
+  {
+   "id": "stepper_28byj48",
+   "category": "Electronics (Arduino & maker)",
+   "name": "28BYJ-48 stepper motor (5 V)",
+   "kind": "electronics",
+   "file": "electronics/stepper_28byj48.glb",
+   "size_m": [
+    0.042,
+    0.0315,
+    0.0305
+   ],
+   "mass_g": 37,
+   "specs": {
+    "Steps / rev": "2048 (with 1:64 gear)",
+    "Torque": "~34 mN*m",
+    "Supply": "5 V",
+    "Driver": "ULN2003"
+   }
+  },
+  {
+   "id": "dht11",
+   "category": "Electronics (Arduino & maker)",
+   "name": "DHT11 temperature & humidity module",
+   "kind": "electronics",
+   "file": "electronics/dht11.glb",
+   "size_m": [
+    0.028,
+    0.014,
+    0.0156
+   ],
+   "mass_g": 3,
+   "specs": {
+    "Temperature": "0-50 C +-2 C",
+    "Humidity": "20-90 % +-5 %",
+    "Interface": "1-wire digital",
+    "Supply": "3.3-5 V"
+   }
+  },
+  {
+   "id": "lcd_1602_i2c",
+   "category": "Electronics (Arduino & maker)",
+   "name": "LCD 16x2 with I2C backpack",
+   "kind": "electronics",
+   "file": "electronics/lcd_1602_i2c.glb",
+   "size_m": [
+    0.0903,
+    0.036,
+    0.0101
+   ],
+   "mass_g": 35,
+   "specs": {
+    "Display": "16 chars x 2 lines",
+    "Backlight": "blue / white",
+    "Interface": "I2C 0x27",
+    "Supply": "5 V"
+   }
+  },
+  {
+   "id": "relay_module_1ch",
+   "category": "Electronics (Arduino & maker)",
+   "name": "5 V relay module (1 channel)",
+   "kind": "electronics",
+   "file": "electronics/relay_module_1ch.glb",
+   "size_m": [
+    0.05,
+    0.026,
+    0.0256
+   ],
+   "mass_g": 15,
+   "specs": {
+    "Contact": "10 A 250 VAC / 30 VDC",
+    "Coil": "5 V",
+    "Input": "active LOW",
+    "Isolation": "optocoupler"
+   }
+  },
+  {
+   "id": "ir_obstacle_sensor",
+   "category": "Electronics (Arduino & maker)",
+   "name": "IR obstacle / line sensor",
+   "kind": "electronics",
+   "file": "electronics/ir_obstacle_sensor.glb",
+   "size_m": [
+    0.033,
+    0.014,
+    0.0075
+   ],
+   "mass_g": 3,
+   "specs": {
+    "Range": "2-30 cm (adjustable)",
+    "Output": "digital LOW on detect",
+    "Supply": "3.3-5 V"
+   }
+  },
+  {
+   "id": "ws2812_ring_12",
+   "category": "Electronics (Arduino & maker)",
+   "name": "WS2812B LED ring (12 LEDs)",
+   "kind": "electronics",
+   "file": "electronics/ws2812_ring_12.glb",
+   "size_m": [
+    0.037,
+    0.037,
+    0.0032
+   ],
+   "mass_g": 4,
+   "specs": {
+    "LEDs": "12 x WS2812B RGB",
+    "Interface": "single data line",
+    "Supply": "5 V, up to 0.7 A"
+   }
+  },
+  {
+   "id": "tt_gear_motor",
+   "category": "Electronics (Arduino & maker)",
+   "name": "TT gear motor 1:48",
+   "kind": "electronics",
+   "file": "electronics/tt_gear_motor.glb",
+   "size_m": [
+    0.067,
+    0.037,
+    0.0188
+   ],
+   "mass_g": 30,
+   "specs": {
+    "Supply": "3-6 V",
+    "Speed": "~200 rpm @ 6 V",
+    "Gear": "1:48",
+    "Use": "wheeled robots"
+   }
+  },
+  {
+   "id": "battery_18650_holder",
+   "category": "Electronics (Arduino & maker)",
+   "name": "18650 Li-ion cell + holder",
+   "kind": "electronics",
+   "file": "electronics/battery_18650_holder.glb",
+   "size_m": [
+    0.077,
+    0.021,
+    0.0203
+   ],
+   "mass_g": 50,
+   "specs": {
+    "Cell": "3.7 V nominal, 2500-3500 mAh",
+    "Max V": "4.2 V",
+    "Holder": "1 x 18650 with leads"
+   }
+  },
+  {
+   "id": "jumper_wires",
+   "category": "Electronics (Arduino & maker)",
+   "name": "Dupont jumper wires (M-M, 10 cm)",
+   "kind": "electronics",
+   "file": "electronics/jumper_wires.glb",
+   "size_m": [
+    0.114,
+    0.0175,
+    0.0025
+   ],
+   "mass_g": 5,
+   "specs": {
+    "Length": "10 cm",
+    "Ends": "male-male 2.54 mm",
+    "Wire": "26 AWG"
+   }
+  },
+  {
+   "id": "mini_buck_mp1584",
+   "category": "Electronics (Arduino & maker)",
+   "name": "MP1584 mini buck converter",
+   "kind": "electronics",
+   "file": "electronics/mini_buck_mp1584.glb",
+   "size_m": [
+    0.03,
+    0.017,
+    0.006
+   ],
+   "mass_g": 2,
+   "specs": {
+    "Input": "4.5-28 V",
+    "Output": "0.8-20 V adjustable, 3 A",
+    "Size": "22 x 17 mm"
+   }
+  },
+  {
+   "id": "kuka_kr6_r700_sixx",
+   "category": "Robots",
+   "name": "KUKA KR 6 R700 sixx (AGILUS)",
+   "kind": "robot",
+   "file": "robots/kuka_kr6_r700_sixx.glb",
+   "size_m": [
+    1.006,
+    0.508,
+    0.276
+   ],
+   "specs": {
+    "Payload": "6 kg",
+    "Reach": "706 mm",
+    "Axes": "6",
+    "Repeatability": "+-0.03 mm",
+    "Weight": "~50 kg",
+    "Note": "same family as the KUKA in room 0.0.01",
+    "Model source / licence": "Apache-2.0 (ros-industrial/kuka_experimental)"
+   },
+   "joints": [
+    {
+     "name": "joint_a1",
+     "node": "L_link_1",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "lower": -2.9671,
+     "upper": 2.9671
+    },
+    {
+     "name": "joint_a2",
+     "node": "L_link_2",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "lower": -3.3161,
+     "upper": 0.7854
+    },
+    {
+     "name": "joint_a3",
+     "node": "L_link_3",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "lower": -2.0944,
+     "upper": 2.7227
+    },
+    {
+     "name": "joint_a4",
+     "node": "L_link_4",
+     "type": "revolute",
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "lower": -3.2289,
+     "upper": 3.2289
+    },
+    {
+     "name": "joint_a5",
+     "node": "L_link_5",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "lower": -2.0944,
+     "upper": 2.0944
+    },
+    {
+     "name": "joint_a6",
+     "node": "L_link_6",
+     "type": "revolute",
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "lower": -6.1087,
+     "upper": 6.1087
+    }
+   ],
+   "triangles": 44701
+  },
+  {
+   "id": "kuka_kr6_r900_sixx",
+   "category": "Robots",
+   "name": "KUKA KR 6 R900 sixx (AGILUS)",
+   "kind": "robot",
+   "file": "robots/kuka_kr6_r900_sixx.glb",
+   "size_m": [
+    1.201,
+    0.509,
+    0.276
+   ],
+   "specs": {
+    "Payload": "6 kg",
+    "Reach": "901 mm",
+    "Axes": "6",
+    "Repeatability": "+-0.03 mm",
+    "Weight": "~52 kg",
+    "Model source / licence": "Apache-2.0 (ros-industrial/kuka_experimental)"
+   },
+   "joints": [
+    {
+     "name": "joint_a1",
+     "node": "L_link_1",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "lower": -2.9671,
+     "upper": 2.9671
+    },
+    {
+     "name": "joint_a2",
+     "node": "L_link_2",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "lower": -3.3161,
+     "upper": 0.7854
+    },
+    {
+     "name": "joint_a3",
+     "node": "L_link_3",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "lower": -2.0944,
+     "upper": 2.7227
+    },
+    {
+     "name": "joint_a4",
+     "node": "L_link_4",
+     "type": "revolute",
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "lower": -3.2289,
+     "upper": 3.2289
+    },
+    {
+     "name": "joint_a5",
+     "node": "L_link_5",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "lower": -2.0944,
+     "upper": 2.0944
+    },
+    {
+     "name": "joint_a6",
+     "node": "L_link_6",
+     "type": "revolute",
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "lower": -6.1087,
+     "upper": 6.1087
+    }
+   ],
+   "triangles": 36759
+  },
+  {
+   "id": "kuka_kr3_r540",
+   "category": "Robots",
+   "name": "KUKA KR 3 R540 (AGILUS)",
+   "kind": "robot",
+   "file": "robots/kuka_kr3_r540.glb",
+   "size_m": [
+    0.807,
+    0.421,
+    0.204
+   ],
+   "specs": {
+    "Payload": "3 kg",
+    "Reach": "541 mm",
+    "Axes": "6",
+    "Repeatability": "+-0.02 mm",
+    "Weight": "~26 kg",
+    "Model source / licence": "Apache-2.0 (ros-industrial/kuka_experimental)"
+   },
+   "joints": [
+    {
+     "name": "joint_a1",
+     "node": "L_link_1",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "lower": -2.9671,
+     "upper": 2.9671
+    },
+    {
+     "name": "joint_a2",
+     "node": "L_link_2",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "lower": -2.9671,
+     "upper": 0.8727
+    },
+    {
+     "name": "joint_a3",
+     "node": "L_link_3",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "lower": -1.9199,
+     "upper": 2.7053
+    },
+    {
+     "name": "joint_a4",
+     "node": "L_link_4",
+     "type": "revolute",
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "lower": -3.0543,
+     "upper": 3.0543
+    },
+    {
+     "name": "joint_a5",
+     "node": "L_link_5",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "lower": -2.0944,
+     "upper": 2.0944
+    },
+    {
+     "name": "joint_a6",
+     "node": "L_link_6",
+     "type": "revolute",
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "lower": -6.1087,
+     "upper": 6.1087
+    }
+   ],
+   "triangles": 59993
+  },
+  {
+   "id": "kuka_kr10_r1100_sixx",
+   "category": "Robots",
+   "name": "KUKA KR 10 R1100 sixx",
+   "kind": "robot",
+   "file": "robots/kuka_kr10_r1100_sixx.glb",
+   "size_m": [
+    1.401,
+    0.522,
+    0.276
+   ],
+   "specs": {
+    "Payload": "10 kg",
+    "Reach": "1101 mm",
+    "Axes": "6",
+    "Repeatability": "+-0.03 mm",
+    "Model source / licence": "Apache-2.0 (ros-industrial/kuka_experimental)"
+   },
+   "joints": [
+    {
+     "name": "joint_a1",
+     "node": "L_link_1",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "lower": -2.9671,
+     "upper": 2.9671
+    },
+    {
+     "name": "joint_a2",
+     "node": "L_link_2",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "lower": -3.3161,
+     "upper": 0.7854
+    },
+    {
+     "name": "joint_a3",
+     "node": "L_link_3",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "lower": -2.0944,
+     "upper": 2.7227
+    },
+    {
+     "name": "joint_a4",
+     "node": "L_link_4",
+     "type": "revolute",
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "lower": -3.2289,
+     "upper": 3.2289
+    },
+    {
+     "name": "joint_a5",
+     "node": "L_link_5",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "lower": -2.0944,
+     "upper": 2.0944
+    },
+    {
+     "name": "joint_a6",
+     "node": "L_link_6",
+     "type": "revolute",
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "lower": -6.1087,
+     "upper": 6.1087
+    }
+   ],
+   "triangles": 59781
+  },
+  {
+   "id": "kuka_kr16_2",
+   "category": "Robots",
+   "name": "KUKA KR 16-2",
+   "kind": "robot",
+   "file": "robots/kuka_kr16_2.glb",
+   "size_m": [
+    2.17,
+    0.846,
+    0.546
+   ],
+   "specs": {
+    "Payload": "16 kg",
+    "Reach": "1611 mm",
+    "Axes": "6",
+    "Repeatability": "+-0.05 mm",
+    "Weight": "235 kg",
+    "Model source / licence": "Apache-2.0 (ros-industrial/kuka_experimental)"
+   },
+   "joints": [
+    {
+     "name": "joint_a1",
+     "node": "L_link_1",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "lower": -3.2289,
+     "upper": 3.2289
+    },
+    {
+     "name": "joint_a2",
+     "node": "L_link_2",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "lower": -2.7053,
+     "upper": 0.6109
+    },
+    {
+     "name": "joint_a3",
+     "node": "L_link_3",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "lower": -2.2689,
+     "upper": 2.6878
+    },
+    {
+     "name": "joint_a4",
+     "node": "L_link_4",
+     "type": "revolute",
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "lower": -6.1087,
+     "upper": 6.1087
+    },
+    {
+     "name": "joint_a5",
+     "node": "L_link_5",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "lower": -2.2689,
+     "upper": 2.2689
+    },
+    {
+     "name": "joint_a6",
+     "node": "L_link_6",
+     "type": "revolute",
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "lower": -6.1087,
+     "upper": 6.1087
+    }
+   ],
+   "triangles": 17748
+  },
+  {
+   "id": "kuka_kr120_r2500_pro",
+   "category": "Robots",
+   "name": "KUKA KR 120 R2500 pro",
+   "kind": "robot",
+   "file": "robots/kuka_kr120_r2500_pro.glb",
+   "size_m": [
+    3.345,
+    0.939,
+    0.843
+   ],
+   "specs": {
+    "Payload": "120 kg",
+    "Reach": "2496 mm",
+    "Axes": "6",
+    "Repeatability": "+-0.06 mm",
+    "Weight": "~1050 kg",
+    "Model source / licence": "Apache-2.0 (ros-industrial/kuka_experimental)"
+   },
+   "joints": [
+    {
+     "name": "joint_a1",
+     "node": "L_link_1",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "lower": -3.2289,
+     "upper": 3.2289
+    },
+    {
+     "name": "joint_a2",
+     "node": "L_link_2",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "lower": -2.7053,
+     "upper": 0.6109
+    },
+    {
+     "name": "joint_a3",
+     "node": "L_link_3",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "lower": -2.2689,
+     "upper": 2.6878
+    },
+    {
+     "name": "joint_a4",
+     "node": "L_link_4",
+     "type": "revolute",
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "lower": -6.1087,
+     "upper": 6.1087
+    },
+    {
+     "name": "joint_a5",
+     "node": "L_link_5",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "lower": -2.2689,
+     "upper": 2.2689
+    },
+    {
+     "name": "joint_a6",
+     "node": "L_link_6",
+     "type": "revolute",
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "lower": -6.1087,
+     "upper": 6.1087
+    }
+   ],
+   "triangles": 59995
+  },
+  {
+   "id": "fanuc_lrmate200id",
+   "category": "Robots",
+   "name": "FANUC LR Mate 200iD",
+   "kind": "robot",
+   "file": "robots/fanuc_lrmate200id.glb",
+   "size_m": [
+    0.568,
+    0.759,
+    0.235
+   ],
+   "specs": {
+    "Payload": "7 kg",
+    "Reach": "717 mm",
+    "Axes": "6",
+    "Repeatability": "+-0.01 mm",
+    "Weight": "25 kg",
+    "Model source / licence": "BSD-3 (ros-industrial/fanuc)"
+   },
+   "joints": [
+    {
+     "name": "joint_1",
+     "node": "L_link_1",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -2.9671,
+     "upper": 2.9671
+    },
+    {
+     "name": "joint_2",
+     "node": "L_link_2",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "lower": -1.7453,
+     "upper": 2.5307
+    },
+    {
+     "name": "joint_3",
+     "node": "L_link_3",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "lower": -1.2217,
+     "upper": 3.5779
+    },
+    {
+     "name": "joint_4",
+     "node": "L_link_4",
+     "type": "revolute",
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "lower": -3.3161,
+     "upper": 3.3161
+    },
+    {
+     "name": "joint_5",
+     "node": "L_link_5",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "lower": -2.1817,
+     "upper": 2.1817
+    },
+    {
+     "name": "joint_6",
+     "node": "L_link_6",
+     "type": "revolute",
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "lower": -6.2832,
+     "upper": 6.2832
+    }
+   ],
+   "triangles": 25132
+  },
+  {
+   "id": "fanuc_m10ia",
+   "category": "Robots",
+   "name": "FANUC M-10iA",
+   "kind": "robot",
+   "file": "robots/fanuc_m10ia.glb",
+   "size_m": [
+    1.032,
+    1.34,
+    0.408
+   ],
+   "specs": {
+    "Payload": "10 kg",
+    "Reach": "1420 mm",
+    "Axes": "6",
+    "Repeatability": "+-0.08 mm",
+    "Model source / licence": "BSD-3 (ros-industrial/fanuc)"
+   },
+   "joints": [
+    {
+     "name": "joint_1",
+     "node": "L_link_1",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -3.14,
+     "upper": 3.14
+    },
+    {
+     "name": "joint_2",
+     "node": "L_link_2",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "lower": -1.57,
+     "upper": 2.79
+    },
+    {
+     "name": "joint_3",
+     "node": "L_link_3",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "lower": -3.14,
+     "upper": 4.61
+    },
+    {
+     "name": "joint_4",
+     "node": "L_link_4",
+     "type": "revolute",
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "lower": -3.31,
+     "upper": 3.31
+    },
+    {
+     "name": "joint_5",
+     "node": "L_link_5",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "lower": -3.31,
+     "upper": 3.31
+    },
+    {
+     "name": "joint_6",
+     "node": "L_link_6",
+     "type": "revolute",
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "lower": -6.28,
+     "upper": 6.28
+    }
+   ],
+   "triangles": 6934
+  },
+  {
+   "id": "fanuc_r2000ic_165f",
+   "category": "Robots",
+   "name": "FANUC R-2000iC/165F",
+   "kind": "robot",
+   "file": "robots/fanuc_r2000ic_165f.glb",
+   "size_m": [
+    2.25,
+    2.113,
+    0.708
+   ],
+   "specs": {
+    "Payload": "165 kg",
+    "Reach": "2655 mm",
+    "Axes": "6",
+    "Model source / licence": "BSD-3 (ros-industrial/fanuc)"
+   },
+   "joints": [
+    {
+     "name": "joint_1",
+     "node": "L_link_1",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -3.2289,
+     "upper": 3.2289
+    },
+    {
+     "name": "joint_2",
+     "node": "L_link_2",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "lower": -1.0472,
+     "upper": 1.3265
+    },
+    {
+     "name": "joint_3",
+     "node": "L_link_3",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "lower": -2.3038,
+     "upper": 3.1416
+    },
+    {
+     "name": "joint_4",
+     "node": "L_link_4",
+     "type": "revolute",
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "lower": -6.2832,
+     "upper": 6.2832
+    },
+    {
+     "name": "joint_5",
+     "node": "L_link_5",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "lower": -2.1817,
+     "upper": 2.1817
+    },
+    {
+     "name": "joint_6",
+     "node": "L_link_6",
+     "type": "revolute",
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "lower": -6.2832,
+     "upper": 6.2832
+    }
+   ],
+   "triangles": 2836
+  },
+  {
+   "id": "ur3e",
+   "category": "Robots",
+   "name": "Universal Robots UR3e",
+   "kind": "robot",
+   "file": "robots/ur3e.glb",
+   "size_m": [
+    0.553,
+    0.21,
+    0.287
+   ],
+   "specs": {
+    "Payload": "3 kg",
+    "Reach": "500 mm",
+    "Axes": "6, +-360 deg",
+    "Repeatability": "+-0.03 mm",
+    "Weight": "11.2 kg",
+    "Model source / licence": "BSD-3 (UniversalRobots/Universal_Robots_ROS2_Description)"
+   },
+   "joints": [
+    {
+     "name": "shoulder_pan_joint",
+     "node": "L_shoulder_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -6.2832,
+     "upper": 6.2832
+    },
+    {
+     "name": "shoulder_lift_joint",
+     "node": "L_upper_arm_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -6.2832,
+     "upper": 6.2832
+    },
+    {
+     "name": "elbow_joint",
+     "node": "L_forearm_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -3.1416,
+     "upper": 3.1416
+    },
+    {
+     "name": "wrist_1_joint",
+     "node": "L_wrist_1_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -6.2832,
+     "upper": 6.2832
+    },
+    {
+     "name": "wrist_2_joint",
+     "node": "L_wrist_2_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -6.2832,
+     "upper": 6.2832
+    },
+    {
+     "name": "wrist_3_joint",
+     "node": "L_wrist_3_link",
+     "type": "continuous",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -3.1416,
+     "upper": 3.1416
+    }
+   ],
+   "triangles": 59996
+  },
+  {
+   "id": "ur5e",
+   "category": "Robots",
+   "name": "Universal Robots UR5e",
+   "kind": "robot",
+   "file": "robots/ur5e.glb",
+   "size_m": [
+    0.932,
+    0.234,
+    0.308
+   ],
+   "specs": {
+    "Payload": "5 kg",
+    "Reach": "850 mm",
+    "Axes": "6, +-360 deg",
+    "Repeatability": "+-0.03 mm",
+    "Weight": "20.6 kg",
+    "Model source / licence": "BSD-3 (UniversalRobots/Universal_Robots_ROS2_Description)"
+   },
+   "joints": [
+    {
+     "name": "shoulder_pan_joint",
+     "node": "L_shoulder_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -6.2832,
+     "upper": 6.2832
+    },
+    {
+     "name": "shoulder_lift_joint",
+     "node": "L_upper_arm_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -6.2832,
+     "upper": 6.2832
+    },
+    {
+     "name": "elbow_joint",
+     "node": "L_forearm_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -3.1416,
+     "upper": 3.1416
+    },
+    {
+     "name": "wrist_1_joint",
+     "node": "L_wrist_1_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -6.2832,
+     "upper": 6.2832
+    },
+    {
+     "name": "wrist_2_joint",
+     "node": "L_wrist_2_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -6.2832,
+     "upper": 6.2832
+    },
+    {
+     "name": "wrist_3_joint",
+     "node": "L_wrist_3_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -6.2832,
+     "upper": 6.2832
+    }
+   ],
+   "triangles": 59997
+  },
+  {
+   "id": "ur10e",
+   "category": "Robots",
+   "name": "Universal Robots UR10e",
+   "kind": "robot",
+   "file": "robots/ur10e.glb",
+   "size_m": [
+    1.326,
+    0.275,
+    0.386
+   ],
+   "specs": {
+    "Payload": "12.5 kg",
+    "Reach": "1300 mm",
+    "Axes": "6",
+    "Repeatability": "+-0.05 mm",
+    "Weight": "33.5 kg",
+    "Model source / licence": "BSD-3 (UniversalRobots/Universal_Robots_ROS2_Description)"
+   },
+   "joints": [
+    {
+     "name": "shoulder_pan_joint",
+     "node": "L_shoulder_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -6.2832,
+     "upper": 6.2832
+    },
+    {
+     "name": "shoulder_lift_joint",
+     "node": "L_upper_arm_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -6.2832,
+     "upper": 6.2832
+    },
+    {
+     "name": "elbow_joint",
+     "node": "L_forearm_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -3.1416,
+     "upper": 3.1416
+    },
+    {
+     "name": "wrist_1_joint",
+     "node": "L_wrist_1_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -6.2832,
+     "upper": 6.2832
+    },
+    {
+     "name": "wrist_2_joint",
+     "node": "L_wrist_2_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -6.2832,
+     "upper": 6.2832
+    },
+    {
+     "name": "wrist_3_joint",
+     "node": "L_wrist_3_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -6.2832,
+     "upper": 6.2832
+    }
+   ],
+   "triangles": 59995
+  },
+  {
+   "id": "ur20",
+   "category": "Robots",
+   "name": "Universal Robots UR20",
+   "kind": "robot",
+   "file": "robots/ur20.glb",
+   "size_m": [
+    1.765,
+    0.333,
+    0.477
+   ],
+   "specs": {
+    "Payload": "20 kg",
+    "Reach": "1750 mm",
+    "Axes": "6",
+    "Weight": "64 kg",
+    "Model source / licence": "BSD-3 (UniversalRobots/Universal_Robots_ROS2_Description)"
+   },
+   "joints": [
+    {
+     "name": "shoulder_pan_joint",
+     "node": "L_shoulder_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -6.2832,
+     "upper": 6.2832
+    },
+    {
+     "name": "shoulder_lift_joint",
+     "node": "L_upper_arm_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -6.2832,
+     "upper": 6.2832
+    },
+    {
+     "name": "elbow_joint",
+     "node": "L_forearm_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -3.1416,
+     "upper": 3.1416
+    },
+    {
+     "name": "wrist_1_joint",
+     "node": "L_wrist_1_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -6.2832,
+     "upper": 6.2832
+    },
+    {
+     "name": "wrist_2_joint",
+     "node": "L_wrist_2_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -6.2832,
+     "upper": 6.2832
+    },
+    {
+     "name": "wrist_3_joint",
+     "node": "L_wrist_3_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -6.2832,
+     "upper": 6.2832
+    }
+   ],
+   "triangles": 16987
+  },
+  {
+   "id": "franka_fr3",
+   "category": "Robots",
+   "name": "Franka Research 3",
+   "kind": "robot",
+   "file": "robots/franka_fr3.glb",
+   "size_m": [
+    0.325,
+    1.115,
+    0.264
+   ],
+   "specs": {
+    "Payload": "3 kg",
+    "Reach": "855 mm",
+    "Axes": "7 + gripper",
+    "Repeatability": "+-0.1 mm",
+    "Weight": "17.8 kg",
+    "Model source / licence": "Apache-2.0 (frankaemika/franka_description)"
+   },
+   "joints": [
+    {
+     "name": "fr3_joint1",
+     "node": "L_fr3_link1",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -2.9007,
+     "upper": 2.9007
+    },
+    {
+     "name": "fr3_joint2",
+     "node": "L_fr3_link2",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -1.8361,
+     "upper": 1.8361
+    },
+    {
+     "name": "fr3_joint3",
+     "node": "L_fr3_link3",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -2.9007,
+     "upper": 2.9007
+    },
+    {
+     "name": "fr3_joint4",
+     "node": "L_fr3_link4",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -3.077,
+     "upper": -0.1169
+    },
+    {
+     "name": "fr3_joint5",
+     "node": "L_fr3_link5",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -2.8763,
+     "upper": 2.8763
+    },
+    {
+     "name": "fr3_joint6",
+     "node": "L_fr3_link6",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": 0.4398,
+     "upper": 4.6216
+    },
+    {
+     "name": "fr3_joint7",
+     "node": "L_fr3_link7",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -3.0508,
+     "upper": 3.0508
+    },
+    {
+     "name": "fr3_finger_joint1",
+     "node": "L_fr3_leftfinger",
+     "type": "prismatic",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "lower": 0.0,
+     "upper": 0.04
+    },
+    {
+     "name": "fr3_finger_joint2",
+     "node": "L_fr3_rightfinger",
+     "type": "prismatic",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "lower": 0.0,
+     "upper": 0.04
+    }
+   ],
+   "triangles": 62236
+  },
+  {
+   "id": "kinova_gen3_lite",
+   "category": "Robots",
+   "name": "Kinova Gen3 lite",
+   "kind": "robot",
+   "file": "robots/kinova_gen3_lite.glb",
+   "size_m": [
+    0.13,
+    1.02,
+    0.177
+   ],
+   "specs": {
+    "Payload": "0.5 kg",
+    "Reach": "760 mm",
+    "Axes": "6 + gripper",
+    "Weight": "5.4 kg",
+    "Model source / licence": "BSD-3 (Kinovarobotics/ros2_kortex)"
+   },
+   "joints": [
+    {
+     "name": "joint_1",
+     "node": "L_shoulder_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -2.69,
+     "upper": 2.69
+    },
+    {
+     "name": "joint_2",
+     "node": "L_arm_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -2.69,
+     "upper": 2.69
+    },
+    {
+     "name": "joint_3",
+     "node": "L_forearm_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -2.69,
+     "upper": 2.69
+    },
+    {
+     "name": "joint_4",
+     "node": "L_lower_wrist_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -2.59,
+     "upper": 2.59
+    },
+    {
+     "name": "joint_5",
+     "node": "L_upper_wrist_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -2.57,
+     "upper": 2.57
+    },
+    {
+     "name": "joint_6",
+     "node": "L_end_effector_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -2.59,
+     "upper": 2.59
+    },
+    {
+     "name": "right_finger_bottom_joint",
+     "node": "L_right_finger_prox_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "lower": 0.0,
+     "upper": 0.85
+    },
+    {
+     "name": "right_finger_tip_joint",
+     "node": "L_right_finger_dist_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -0.5,
+     "upper": 0.21
+    },
+    {
+     "name": "left_finger_bottom_joint",
+     "node": "L_left_finger_prox_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": 0.0,
+     "upper": 0.85
+    },
+    {
+     "name": "left_finger_tip_joint",
+     "node": "L_left_finger_dist_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "lower": -0.5,
+     "upper": 0.21
+    }
+   ],
+   "triangles": 59989
+  },
+  {
+   "id": "turtlebot3_burger",
+   "category": "Robots",
+   "name": "TurtleBot3 Burger (mobile)",
+   "kind": "robot",
+   "file": "robots/turtlebot3_burger.glb",
+   "size_m": [
+    0.138,
+    0.192,
+    0.178
+   ],
+   "specs": {
+    "Type": "differential-drive mobile robot",
+    "Max speed": "0.22 m/s",
+    "Sensors": "360 deg LiDAR LDS",
+    "Compute": "Raspberry Pi + OpenCR",
+    "Weight": "1 kg",
+    "Model source / licence": "Apache-2.0 (ROBOTIS-GIT/turtlebot3)"
+   },
+   "joints": [
+    {
+     "name": "wheel_left_joint",
+     "node": "L_wheel_left_link",
+     "type": "continuous",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -3.1416,
+     "upper": 3.1416
+    },
+    {
+     "name": "wheel_right_joint",
+     "node": "L_wheel_right_link",
+     "type": "continuous",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -3.1416,
+     "upper": 3.1416
+    }
+   ],
+   "triangles": 59994
+  },
+  {
+   "id": "turtlebot3_waffle_pi",
+   "category": "Robots",
+   "name": "TurtleBot3 Waffle Pi (mobile)",
+   "kind": "robot",
+   "file": "robots/turtlebot3_waffle_pi.glb",
+   "size_m": [
+    0.275,
+    0.142,
+    0.306
+   ],
+   "specs": {
+    "Type": "differential-drive mobile robot",
+    "Max speed": "0.26 m/s",
+    "Payload": "30 kg",
+    "Sensors": "LiDAR + Pi camera",
+    "Weight": "1.8 kg",
+    "Model source / licence": "Apache-2.0 (ROBOTIS-GIT/turtlebot3)"
+   },
+   "joints": [
+    {
+     "name": "wheel_left_joint",
+     "node": "L_wheel_left_link",
+     "type": "continuous",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -3.1416,
+     "upper": 3.1416
+    },
+    {
+     "name": "wheel_right_joint",
+     "node": "L_wheel_right_link",
+     "type": "continuous",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -3.1416,
+     "upper": 3.1416
+    }
+   ],
+   "triangles": 59996
+  },
+  {
+   "id": "kuka_lbr_iiwa_14_r820",
+   "category": "Robots",
+   "name": "KUKA LBR iiwa 14 R820 (collaborative)",
+   "kind": "robot",
+   "file": "robots/kuka_lbr_iiwa_14_r820.glb",
+   "size_m": [
+    0.257,
+    1.306,
+    0.253
+   ],
+   "specs": {
+    "Payload": "14 kg",
+    "Reach": "820 mm",
+    "Axes": "7 (torque sensing)",
+    "Repeatability": "+-0.1 mm",
+    "Weight": "~30 kg",
+    "Model source / licence": "Apache-2.0 (ros-industrial/kuka_experimental)"
+   },
+   "joints": [
+    {
+     "name": "joint_a1",
+     "node": "L_link_1",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -2.9668,
+     "upper": 2.9668
+    },
+    {
+     "name": "joint_a2",
+     "node": "L_link_2",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "lower": -2.0942,
+     "upper": 2.0942
+    },
+    {
+     "name": "joint_a3",
+     "node": "L_link_3",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -2.9668,
+     "upper": 2.9668
+    },
+    {
+     "name": "joint_a4",
+     "node": "L_link_4",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "lower": -2.0942,
+     "upper": 2.0942
+    },
+    {
+     "name": "joint_a5",
+     "node": "L_link_5",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -2.9668,
+     "upper": 2.9668
+    },
+    {
+     "name": "joint_a6",
+     "node": "L_link_6",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "lower": -2.0942,
+     "upper": 2.0942
+    },
+    {
+     "name": "joint_a7",
+     "node": "L_link_7",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -3.0541,
+     "upper": 3.0541
+    }
+   ],
+   "triangles": 55678
+  },
+  {
+   "id": "fanuc_crx10ia_l",
+   "category": "Robots",
+   "name": "FANUC CRX-10iA/L (collaborative)",
+   "kind": "robot",
+   "file": "robots/fanuc_crx10ia_l.glb",
+   "size_m": [
+    0.799,
+    1.025,
+    0.393
+   ],
+   "specs": {
+    "Payload": "10 kg",
+    "Reach": "1418 mm",
+    "Axes": "6",
+    "Repeatability": "+-0.04 mm",
+    "Weight": "40 kg",
+    "Model source / licence": "BSD-3 (ros-industrial/fanuc)"
+   },
+   "joints": [
+    {
+     "name": "joint_1",
+     "node": "L_link_1",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -3.1416,
+     "upper": 3.1416
+    },
+    {
+     "name": "joint_2",
+     "node": "L_link_2",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "lower": -3.1416,
+     "upper": 3.1416
+    },
+    {
+     "name": "joint_3",
+     "node": "L_link_3",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "lower": -4.7124,
+     "upper": 4.7124
+    },
+    {
+     "name": "joint_4",
+     "node": "L_link_4",
+     "type": "revolute",
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "lower": -3.3161,
+     "upper": 3.3161
+    },
+    {
+     "name": "joint_5",
+     "node": "L_link_5",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "lower": -3.1416,
+     "upper": 3.1416
+    },
+    {
+     "name": "joint_6",
+     "node": "L_link_6",
+     "type": "revolute",
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "lower": -3.3161,
+     "upper": 3.3161
+    }
+   ],
+   "triangles": 24482
+  },
+  {
+   "id": "kinova_gen3_7dof",
+   "category": "Robots",
+   "name": "Kinova Gen3 (7 DoF)",
+   "kind": "robot",
+   "file": "robots/kinova_gen3_7dof.glb",
+   "size_m": [
+    0.093,
+    1.19,
+    0.126
+   ],
+   "specs": {
+    "Payload": "4 kg",
+    "Reach": "902 mm",
+    "Axes": "7 (infinite rotation)",
+    "Weight": "8.2 kg",
+    "Model source / licence": "BSD-3 (Kinovarobotics/ros2_kortex)"
+   },
+   "joints": [
+    {
+     "name": "joint_1",
+     "node": "L_shoulder_link",
+     "type": "continuous",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -3.1416,
+     "upper": 3.1416
+    },
+    {
+     "name": "joint_2",
+     "node": "L_half_arm_1_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -2.24,
+     "upper": 2.24
+    },
+    {
+     "name": "joint_3",
+     "node": "L_half_arm_2_link",
+     "type": "continuous",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -3.1416,
+     "upper": 3.1416
+    },
+    {
+     "name": "joint_4",
+     "node": "L_forearm_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -2.57,
+     "upper": 2.57
+    },
+    {
+     "name": "joint_5",
+     "node": "L_spherical_wrist_1_link",
+     "type": "continuous",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -3.1416,
+     "upper": 3.1416
+    },
+    {
+     "name": "joint_6",
+     "node": "L_spherical_wrist_2_link",
+     "type": "revolute",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -2.09,
+     "upper": 2.09
+    },
+    {
+     "name": "joint_7",
+     "node": "L_bracelet_link",
+     "type": "continuous",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "lower": -3.1416,
+     "upper": 3.1416
+    }
+   ],
+   "triangles": 59993
+  }
+ ],
+ "drone_assembly": {
+  "frame": "frame_source_one_v6",
+  "required": {
+   "M1": "motor",
+   "M2": "motor",
+   "M3": "motor",
+   "M4": "motor",
+   "P1": "prop",
+   "P2": "prop",
+   "P3": "prop",
+   "P4": "prop",
+   "ESC": "esc",
+   "FC": "fc",
+   "BAT": "battery",
+   "RX": "rx"
+  },
+  "optional": [
+   "GPS",
+   "TLM",
+   "PI",
+   "DCDC",
+   "FLOW",
+   "XT60"
+  ],
+  "prop_dir": {
+   "P1": "CCW",
+   "P2": "CCW",
+   "P3": "CW",
+   "P4": "CW"
+  },
+  "snap_radius_m": 0.04
+ }
+}

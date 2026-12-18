@@ -1,0 +1,200 @@
+{
+ "workbench_black": {
+  "name": "Black workbench 1.6 m",
+  "file": "furniture/workbench_black.glb",
+  "size_m": [
+   0.78,
+   1.6,
+   0.9
+  ]
+ },
+ "chair_blue": {
+  "name": "Stacking chair (blue)",
+  "file": "furniture/chair_blue.glb",
+  "size_m": [
+   0.44,
+   0.44,
+   0.88
+  ]
+ },
+ "chair_black": {
+  "name": "Stacking chair (black)",
+  "file": "furniture/chair_black.glb",
+  "size_m": [
+   0.482,
+   0.482,
+   0.88
+  ]
+ },
+ "rack_blue_bins": {
+  "name": "Black rack with blue bins",
+  "file": "furniture/rack_blue_bins.glb",
+  "size_m": [
+   1.0,
+   0.45,
+   1.9
+  ]
+ },
+ "ladder_alu": {
+  "name": "Aluminium ladder",
+  "file": "furniture/ladder_alu.glb",
+  "size_m": [
+   0.45,
+   0.07,
+   2.1
+  ]
+ },
+ "table_white": {
+  "name": "White table 1.65 x 0.8 m",
+  "file": "furniture/table_white.glb",
+  "size_m": [
+   1.65,
+   0.8,
+   0.75
+  ]
+ },
+ "desk_black": {
+  "name": "Black desk",
+  "file": "furniture/desk_black.glb",
+  "size_m": [
+   0.75,
+   1.5,
+   0.75
+  ]
+ },
+ "table_parts_wood": {
+  "name": "Wooden parts table",
+  "file": "furniture/table_parts_wood.glb",
+  "size_m": [
+   1.0,
+   0.73,
+   0.85
+  ]
+ },
+ "sink": {
+  "name": "Sink with boiler",
+  "file": "furniture/sink.glb",
+  "size_m": [
+   0.7,
+   0.43,
+   0.7
+  ]
+ },
+ "cabinet_tall_brown": {
+  "name": "Tall cabinet (brown)",
+  "file": "furniture/cabinet_tall_brown.glb",
+  "size_m": [
+   0.56,
+   0.61,
+   2.06
+  ]
+ },
+ "kuka_cart_robot": {
+  "name": "KUKA robot on orange cart",
+  "file": "furniture/kuka_cart_robot.glb",
+  "size_m": [
+   1.2,
+   1.03,
+   1.7
+  ]
+ },
+ "car_wheel": {
+  "name": "Car wheel",
+  "file": "furniture/car_wheel.glb",
+  "size_m": [
+   0.2,
+   0.64,
+   0.64
+  ]
+ },
+ "control_cabinet_grey": {
+  "name": "Grey control cabinet on pallet",
+  "file": "furniture/control_cabinet_grey.glb",
+  "size_m": [
+   0.8,
+   0.8,
+   1.5
+  ]
+ },
+ "bench_cabinet_wood": {
+  "name": "Bamboo bench cabinet with cushion",
+  "file": "furniture/bench_cabinet_wood.glb",
+  "size_m": [
+   0.465,
+   0.92,
+   0.5
+  ]
+ },
+ "cabinet_low_white": {
+  "name": "Low white cabinets",
+  "file": "furniture/cabinet_low_white.glb",
+  "size_m": [
+   0.6,
+   1.79,
+   1.33
+  ]
+ },
+ "cabinet_tall_white": {
+  "name": "Tall white cabinet",
+  "file": "furniture/cabinet_tall_white.glb",
+  "size_m": [
+   0.68,
+   0.38,
+   2.4
+  ]
+ },
+ "fire_extinguisher": {
+  "name": "Fire extinguisher",
+  "file": "furniture/fire_extinguisher.glb",
+  "size_m": [
+   0.16,
+   0.16,
+   0.5
+  ]
+ },
+ "alu_profile_frame": {
+  "name": "Aluminium profile frame",
+  "file": "furniture/alu_profile_frame.glb",
+  "size_m": [
+   0.945,
+   0.745,
+   2.0
+  ]
+ },
+ "boxes_cardboard": {
+  "name": "Cardboard boxes",
+  "file": "furniture/boxes_cardboard.glb",
+  "size_m": [
+   0.65,
+   0.55,
+   0.85
+  ]
+ },
+ "storage_cube_black": {
+  "name": "Black storage cube",
+  "file": "furniture/storage_cube_black.glb",
+  "size_m": [
+   0.55,
+   0.55,
+   0.55
+  ]
+ },
+ "drawers_mobile": {
+  "name": "Mobile drawer unit",
+  "file": "furniture/drawers_mobile.glb",
+  "size_m": [
+   0.45,
+   0.55,
+   0.6
+  ]
+ },
+ "monitor": {
+  "name": "Monitor on stand",
+  "file": "furniture/monitor.glb",
+  "size_m": [
+   0.08,
+   0.56,
+   0.5
+  ]
+ }
+}

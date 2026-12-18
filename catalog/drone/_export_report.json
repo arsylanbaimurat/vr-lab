@@ -1,0 +1,279 @@
+{
+ "frame_source_one_v6": {
+  "file": "drone/frame_source_one_v6.glb",
+  "size_m": [
+   0.2198,
+   0.1902,
+   0.0377
+  ],
+  "triangles": 61520,
+  "slots": {
+   "FRAME": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "objects": 30,
+  "kb": 1943
+ },
+ "motor_xing2_2207_1855kv": {
+  "file": "drone/motor_xing2_2207_1855kv.glb",
+  "size_m": [
+   0.0877,
+   0.0964,
+   0.0401
+  ],
+  "triangles": 23312,
+  "slots": {
+   "M1": [
+    -0.06389,
+    -0.04465,
+    -0.00165
+   ],
+   "M2": [
+    0.06389,
+    0.04465,
+    -0.00165
+   ],
+   "M3": [
+    0.06387,
+    -0.04465,
+    -0.00165
+   ],
+   "M4": [
+    -0.06387,
+    0.04465,
+    -0.00165
+   ]
+  },
+  "objects": 20,
+  "kb": 763
+ },
+ "prop_gemfan_51433_ccw": {
+  "file": "drone/prop_gemfan_51433_ccw.glb",
+  "size_m": [
+   0.1199,
+   0.1103,
+   0.0117
+  ],
+  "triangles": 9316,
+  "slots": {
+   "P1": [
+    -0.0935,
+    -0.06384,
+    0.02528
+   ],
+   "P2": [
+    0.10244,
+    0.06884,
+    0.02528
+   ]
+  },
+  "objects": 3,
+  "kb": 258
+ },
+ "prop_gemfan_51433_cw": {
+  "file": "drone/prop_gemfan_51433_cw.glb",
+  "size_m": [
+   0.1342,
+   0.1266,
+   0.0117
+  ],
+  "triangles": 9692,
+  "slots": {
+   "P3": [
+    0.08641,
+    -0.08932,
+    0.02528
+   ],
+   "P4": [
+    -0.08277,
+    0.08689,
+    0.02528
+   ]
+  },
+  "objects": 3,
+  "kb": 272
+ },
+ "esc_thobby_f55a_proii": {
+  "file": "drone/esc_thobby_f55a_proii.glb",
+  "size_m": [
+   0.0447,
+   0.0859,
+   0.0193
+  ],
+  "triangles": 54950,
+  "slots": {
+   "ESC": [
+    0.0,
+    0.01313,
+    0.00815
+   ]
+  },
+  "objects": 65,
+  "kb": 1762
+ },
+ "fc_matek_h743_slim_v3": {
+  "file": "drone/fc_matek_h743_slim_v3.glb",
+  "size_m": [
+   0.0371,
+   0.0367,
+   0.0074
+  ],
+  "triangles": 19941,
+  "slots": {
+   "FC": [
+    0.00017,
+    0.0,
+    0.01935
+   ]
+  },
+  "objects": 53,
+  "kb": 872
+ },
+ "battery_cnhl_1300_6s": {
+  "file": "drone/battery_cnhl_1300_6s.glb",
+  "size_m": [
+   0.0366,
+   0.1358,
+   0.0579
+  ],
+  "triangles": 47668,
+  "slots": {
+   "BAT": [
+    -0.00052,
+    0.03221,
+    0.029
+   ]
+  },
+  "objects": 21,
+  "kb": 1867
+ },
+ "gps_hglrc_m100_5883": {
+  "file": "drone/gps_hglrc_m100_5883.glb",
+  "size_m": [
+   0.03,
+   0.0225,
+   0.0891
+  ],
+  "triangles": 12708,
+  "slots": {
+   "GPS": [
+    0.0,
+    0.08286,
+    0.021
+   ]
+  },
+  "objects": 22,
+  "kb": 504
+ },
+ "rx_elrs_betafpv_nano_868": {
+  "file": "drone/rx_elrs_betafpv_nano_868.glb",
+  "size_m": [
+   0.0382,
+   0.0466,
+   0.0521
+  ],
+  "triangles": 18712,
+  "slots": {
+   "RX": [
+    0.02588,
+    0.03741,
+    -0.01604
+   ]
+  },
+  "objects": 26,
+  "kb": 842
+ },
+ "telemetry_holybro_sik_v3_433": {
+  "file": "drone/telemetry_holybro_sik_v3_433.glb",
+  "size_m": [
+   0.0216,
+   0.1,
+   0.1068
+  ],
+  "triangles": 19488,
+  "slots": {
+   "TLM": [
+    -0.00082,
+    -0.06575,
+    0.0001
+   ]
+  },
+  "objects": 30,
+  "kb": 667
+ },
+ "companion_pi_zero_2w": {
+  "file": "drone/companion_pi_zero_2w.glb",
+  "size_m": [
+   0.068,
+   0.0313,
+   0.0166
+  ],
+  "triangles": 36700,
+  "slots": {
+   "PI": [
+    -0.001,
+    0.05483,
+    -0.0066
+   ]
+  },
+  "objects": 25,
+  "kb": 1393
+ },
+ "dcdc_5v_5a": {
+  "file": "drone/dcdc_5v_5a.glb",
+  "size_m": [
+   0.063,
+   0.059,
+   0.02
+  ],
+  "triangles": 10684,
+  "slots": {
+   "DCDC": [
+    0.0,
+    0.00301,
+    -0.02401
+   ]
+  },
+  "objects": 6,
+  "kb": 416
+ },
+ "flow_matek_3901_l0x": {
+  "file": "drone/flow_matek_3901_l0x.glb",
+  "size_m": [
+   0.041,
+   0.0238,
+   0.0174
+  ],
+  "triangles": 19972,
+  "slots": {
+   "FLOW": [
+    0.0,
+    -0.0608,
+    -0.0104
+   ]
+  },
+  "objects": 45,
+  "kb": 802
+ },
+ "power_xt60_pigtail": {
+  "file": "drone/power_xt60_pigtail.glb",
+  "size_m": [
+   0.0156,
+   0.0805,
+   0.0243
+  ],
+  "triangles": 4752,
+  "slots": {
+   "XT60": [
+    0.0,
+    0.05988,
+    0.01016
+   ]
+  },
+  "objects": 11,
+  "kb": 125
+ }
+}
